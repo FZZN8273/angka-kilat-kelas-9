@@ -3,39 +3,29 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cheat Sheet MTK 9 – Merah & Putih</title>
-    <!-- Google Font: Nunito + Poppins (playful & nyaman) -->
+    <title>Cheat Sheet MTK 9 – Flip Flashcard</title>
+    <!-- Google Font: Nunito & Poppins -->
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
     <style>
-        /* ===== ROOT WARNA OKLCH =====
-           Tema merah-putih, tanpa ungu/indigo/pink.
-           Merah dipilih dengan kroma rendah agar tidak neon.
-           Putih sebagai latar utama, merah sebagai aksen.
-        */
+        /* ===== ROOT WARNA OKLCH (Merah & Putih) ===== */
         :root {
-            --bg-body: oklch(1 0 0);                /* putih murni */
-            --bg-card: oklch(1 0 0);                /* putih */
+            --bg-body: oklch(1 0 0);
+            --bg-card: oklch(1 0 0);
             --bg-card-dark: oklch(0.22 0.03 270);
-            --text-primary: oklch(0.1 0.02 280);    /* hitam pekat */
+            --text-primary: oklch(0.1 0.02 280);
             --text-secondary: oklch(0.35 0.03 280);
             --text-dark: oklch(0.92 0.02 300);
-
-            /* Merah aksen (oklch dengan hue ~20) */
             --red: oklch(0.5 0.18 20);
             --red-hover: oklch(0.4 0.2 20);
-            --red-light: oklch(0.9 0.05 20);       /* merah muda pudar */
-
-            /* Stabilo kuning (tetap dipakai untuk highlight) */
             --highlight: oklch(0.92 0.2 100);
             --highlight-dark: oklch(0.75 0.15 90);
-
             --shadow: 0 8px 20px oklch(0 0 0 / 0.08);
             --radius: 16px;
             --transition: 0.3s ease;
             --border-color: oklch(0.8 0.02 280);
         }
 
-        /* Dark mode – latar gelap, teks terang, merah tetap aksen */
+        /* Dark mode */
         [data-theme="dark"] {
             --bg-body: oklch(0.15 0.03 280);
             --bg-card: oklch(0.22 0.04 270);
@@ -43,7 +33,6 @@
             --text-secondary: oklch(0.75 0.03 300);
             --red: oklch(0.6 0.18 20);
             --red-hover: oklch(0.5 0.2 20);
-            --red-light: oklch(0.3 0.1 20);
             --highlight: oklch(0.75 0.15 90);
             --highlight-dark: oklch(0.65 0.2 90);
             --shadow: 0 8px 20px oklch(0 0 0 / 0.5);
@@ -93,197 +82,123 @@
             transform: scale(1);
             transition: transform var(--transition);
         }
-        .notice-box:hover {
-            transform: scale(1.02);
-        }
-        .notice-box h2 {
-            font-size: 1.6rem;
-            font-weight: 800;
-            color: var(--red);
-            margin-bottom: 10px;
-        }
-        .notice-box p {
-            margin: 12px 0;
-            color: var(--text-secondary);
-            line-height: 1.6;
-        }
+        .notice-box:hover { transform: scale(1.02); }
+        .notice-box h2 { font-size: 1.6rem; font-weight: 800; color: var(--red); margin-bottom: 10px; }
         .notice-box .ig-link {
-            display: inline-block;
-            padding: 8px 20px;
-            background: var(--red);
-            color: white;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 700;
-            margin: 12px 0;
+            display: inline-block; padding: 8px 20px; background: var(--red); color: white;
+            border-radius: 30px; text-decoration: none; font-weight: 700; margin: 12px 0;
             transition: all var(--transition);
         }
-        .notice-box .ig-link:hover {
-            background: var(--red-hover);
-            transform: scale(1.05);
-            box-shadow: 0 4px 12px var(--red);
-        }
-        .notice-box .timer-text {
-            font-weight: 600;
-            color: var(--red);
-            margin-top: 8px;
-        }
+        .notice-box .ig-link:hover { background: var(--red-hover); transform: scale(1.05); }
         .notice-box .btn-follow {
-            padding: 12px 28px;
-            border: none;
-            border-radius: 30px;
-            background: var(--red);
-            color: white;
-            font-weight: 700;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all var(--transition);
-            margin-top: 12px;
+            padding: 12px 28px; border: none; border-radius: 30px; background: var(--red);
+            color: white; font-weight: 700; font-size: 1rem; cursor: pointer;
+            transition: all var(--transition); margin-top: 12px;
         }
-        .notice-box .btn-follow:hover {
-            background: var(--red-hover);
-            transform: scale(1.05);
-        }
+        .notice-box .btn-follow:hover { background: var(--red-hover); transform: scale(1.05); }
 
-        /* ===== HEADER =====
-           "Atas merah, bawah putih" – header berlatar merah, teks putih.
-        */
+        /* ===== HEADER ===== */
         header {
-            width: 100%;
-            max-width: 1000px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 24px;
-            padding: 16px 24px;
-            background: var(--red);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            color: white;
+            width: 100%; max-width: 1000px; display: flex; justify-content: space-between;
+            align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px;
+            padding: 16px 24px; background: var(--red); border-radius: var(--radius);
+            box-shadow: var(--shadow); color: white;
         }
         header h1 {
-            font-size: 1.6rem;
-            font-weight: 800;
-            /* gradient merah-putih pada teks (atas merah, bawah putih) */
+            font-size: 1.6rem; font-weight: 800;
             background: linear-gradient(to bottom, white 50%, oklch(1 0 0 / 0.8) 80%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            text-shadow: none;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
         }
-        .theme-toggle {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 1.2rem;
-            color: white;
-        }
-        .switch {
-            position: relative;
-            display: inline-block;
-            width: 44px;
-            height: 22px;
-        }
-        .switch input {
-            opacity: 0; width: 0; height: 0;
-        }
+        .theme-toggle { display: flex; align-items: center; gap: 8px; font-size: 1.2rem; color: white; }
+        .switch { position: relative; display: inline-block; width: 44px; height: 22px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
         .slider {
-            position: absolute; cursor: pointer;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: oklch(0.9 0 0);
-            transition: var(--transition);
-            border-radius: 22px;
+            position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+            background: oklch(0.9 0 0); transition: var(--transition); border-radius: 22px;
         }
         .slider::before {
-            content: "";
-            position: absolute; height: 16px; width: 16px;
-            left: 3px; bottom: 3px;
+            content: ""; position: absolute; height: 16px; width: 16px; left: 3px; bottom: 3px;
             background: white; transition: var(--transition); border-radius: 50%;
         }
-        input:checked + .slider {
-            background: oklch(0.8 0.1 20);
-        }
-        input:checked + .slider::before {
-            transform: translateX(22px);
-        }
+        input:checked + .slider { background: oklch(0.8 0.1 20); }
+        input:checked + .slider::before { transform: translateX(22px); }
 
-        /* ===== NAVIGASI TOPIK ===== */
-        .topic-nav {
-            display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; justify-content: center;
-        }
+        /* ===== NAVIGASI ===== */
+        .topic-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; justify-content: center; }
         .topic-nav button {
             padding: 8px 20px; border: 2px solid var(--red); border-radius: 30px;
             background: var(--bg-card); color: var(--text-primary); font-weight: 700;
             cursor: pointer; transition: all var(--transition); font-family: inherit; font-size: 0.9rem;
         }
-        .topic-nav button:hover {
-            background: var(--red); color: white; transform: translateY(-3px);
-        }
-        .topic-nav button.active {
-            background: var(--red); color: white;
-        }
+        .topic-nav button:hover { background: var(--red); color: white; transform: translateY(-3px); }
+        .topic-nav button.active { background: var(--red); color: white; }
 
-        /* ===== MODE SELECT ===== */
-        .mode-select {
-            display: flex; gap: 16px; margin-bottom: 20px; justify-content: center;
-        }
+        .mode-select { display: flex; gap: 16px; margin-bottom: 20px; justify-content: center; }
         .mode-select button {
             padding: 10px 30px; border: none; border-radius: 30px; font-weight: 700; font-size: 1rem;
             cursor: pointer; background: var(--bg-card); color: var(--text-primary);
             border: 2px solid var(--red); transition: all var(--transition); font-family: inherit;
         }
-        .mode-select button:hover {
-            background: var(--red); color: white; transform: scale(1.05);
-        }
-        .mode-select button.active-mode {
-            background: var(--red); color: white;
-        }
+        .mode-select button:hover { background: var(--red); color: white; transform: scale(1.05); }
+        .mode-select button.active-mode { background: var(--red); color: white; }
 
-        /* ===== KONTEN UTAMA ===== */
-        #content {
-            width: 100%; max-width: 800px; min-height: 400px; display: flex; flex-direction: column; align-items: center;
-        }
+        #content { width: 100%; max-width: 800px; min-height: 400px; display: flex; flex-direction: column; align-items: center; }
 
-        /* Flashcard */
+        /* ===== FLASHCARD 3D FLIP (Yang Baru!) ===== */
         .flashcard-box {
-            background: var(--bg-card); border-radius: var(--radius); padding: 30px 24px;
-            box-shadow: var(--shadow); width: 100%; max-width: 600px; transition: transform var(--transition);
-            border: 1px solid var(--red);
+            width: 100%; max-width: 600px; height: 260px; /* Tinggi kartu tetap */
+            perspective: 1000px; /* Kunci utama efek 3D */
+            margin-bottom: 20px;
         }
-        .flashcard-box:hover {
-            transform: translateY(-6px) scale(1.01);
+        .flashcard-scene {
+            position: relative; width: 100%; height: 100%; cursor: pointer;
         }
-        .flashcard-box .question {
-            font-size: 1.3rem; font-weight: 700; margin-bottom: 16px; line-height: 1.6;
-            color: var(--text-primary);
+        .flashcard-card {
+            position: relative; width: 100%; height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+            transform-style: preserve-3d;
+            box-shadow: var(--shadow); border-radius: var(--radius);
         }
-        .flashcard-box .answer {
-            font-size: 1.2rem; margin-bottom: 20px; padding: 12px; background: var(--bg-body);
-            border-radius: 8px; border-left: 4px solid var(--red); display: none;
+        /* Saat kartu dibalik */
+        .flashcard-card.flipped {
+            transform: rotateY(180deg);
         }
-        .flashcard-box .answer.show { display: block; }
+        .flashcard-face {
+            position: absolute; width: 100%; height: 100%;
+            backface-visibility: hidden; /* Sisi belakang tidak terlihat saat di depan */
+            border-radius: var(--radius); padding: 30px 24px;
+            background: var(--bg-card); border: 1px solid var(--red);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center;
+        }
+        .flashcard-front {
+            /* Sisi depan */
+        }
+        .flashcard-back {
+            transform: rotateY(180deg); /* Putar 180 derajat */
+            background: var(--bg-card); /* Bisa dikasih warna beda kalau mau */
+        }
+        .flashcard-face .question { font-size: 1.3rem; font-weight: 700; line-height: 1.6; }
+        .flashcard-face .answer { font-size: 1.3rem; font-weight: 700; color: var(--red); }
+
         .flashcard-controls {
-            display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+            display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 12px;
         }
         .flashcard-controls button {
             padding: 8px 20px; border: none; border-radius: 20px; font-weight: 700; cursor: pointer;
             background: var(--bg-body); color: var(--text-primary); border: 1px solid var(--red);
             transition: all var(--transition); font-family: inherit;
         }
-        .flashcard-controls button:hover {
-            background: var(--red); color: white; transform: scale(1.02);
-        }
+        .flashcard-controls button:hover { background: var(--red); color: white; transform: scale(1.02); }
         .flashcard-controls button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
         .flashcard-progress { margin-top: 12px; text-align: center; font-weight: 700; color: var(--text-secondary); }
 
-        /* Quiz */
+        /* ===== QUIZ (Sama seperti sebelumnya) ===== */
         .quiz-box {
             background: var(--bg-card); border-radius: var(--radius); padding: 30px 24px;
             box-shadow: var(--shadow); width: 100%; max-width: 600px; border: 1px solid var(--red);
         }
-        .quiz-box .question { font-size: 1.3rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary); }
+        .quiz-box .question { font-size: 1.3rem; font-weight: 700; margin-bottom: 12px; }
         .quiz-box .timer { font-size: 1.5rem; font-weight: 800; color: var(--red); margin-bottom: 12px; }
         .quiz-box .timer.warning { color: oklch(0.5 0.2 20); }
         .quiz-box input[type="text"] {
@@ -300,23 +215,20 @@
         .quiz-box .quiz-actions button:hover { background: var(--red-hover); transform: scale(1.02); }
         .quiz-box .quiz-actions button:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
         .quiz-box .result { margin-top: 12px; font-weight: 700; }
-        .quiz-box .result.correct { color: var(--red); } /* tetap merah untuk konsistensi */
+        .quiz-box .result.correct { color: var(--red); }
         .quiz-box .result.wrong { color: oklch(0.5 0.2 20); }
         .quiz-box .score { margin-top: 12px; font-size: 1.1rem; font-weight: 700; }
 
-        /* highlight stabilo */
-        .highlight {
-            background: var(--highlight); padding: 0 4px; border-radius: 4px; font-weight: 800;
-            color: var(--text-primary);
-        }
+        .highlight { background: var(--highlight); padding: 0 4px; border-radius: 4px; font-weight: 800; }
         [data-theme="dark"] .highlight { background: var(--highlight-dark); }
 
-        /* Responsif */
         @media (max-width: 640px) {
+            .flashcard-box { height: 220px; }
+            .flashcard-face .question, .flashcard-face .answer { font-size: 1.1rem; }
             header h1 { font-size: 1.2rem; }
             header { padding: 12px 16px; }
             .topic-nav button { font-size: 0.8rem; padding: 6px 14px; }
-            .flashcard-box, .quiz-box { padding: 20px 16px; }
+            .flashcard-face, .quiz-box { padding: 20px 16px; }
             .notice-box { padding: 20px; }
         }
     </style>
@@ -327,7 +239,7 @@
     <div id="noticeOverlay">
         <div class="notice-box">
             <h2>🤝 Mutual Yuk!</h2>
-            <p>Dukung developer dengan follow Instagram agar quiz & fitur penuh terbuka.</p>
+            <p>Dukung developer dengan follow Instagram agar fitur penuh terbuka.</p>
             <a class="ig-link" href="https://www.instagram.com/mfznndii_0605?utm_source=qr" target="_blank">📷 @mfznndii_0605</a>
             <p>Estimasi follback di bawah 18 jam, pasti di-follback kok! 😉</p>
             <div class="timer-text">Materi terbuka otomatis dalam <span id="timerCount">10</span> detik</div>
@@ -352,128 +264,73 @@
     <nav class="topic-nav" id="topicNav"></nav>
 
     <!-- ===== KONTEN DINAMIS ===== -->
-    <div id="content">
-        <!-- akan diisi JS -->
-    </div>
+    <div id="content"></div>
 
     <script>
-        // ===== DATA MATERI PER TOPIK (FULL) =====
+        // ===== DATA MATERI (FULL – SAMA SEPERTI SEBELUMNYA) =====
         const topics = {
             'pangkat': {
                 name: 'Pangkat Dua & Tiga',
                 data: [
-                    // Kuadrat 1-20
-                    { q: '1² = ?', a: '1' },
-                    { q: '2² = ?', a: '4' },
-                    { q: '3² = ?', a: '9' },
-                    { q: '4² = ?', a: '16' },
-                    { q: '5² = ?', a: '25' },
-                    { q: '6² = ?', a: '36' },
-                    { q: '7² = ?', a: '49' },
-                    { q: '8² = ?', a: '64' },
-                    { q: '9² = ?', a: '81' },
-                    { q: '10² = ?', a: '100' },
-                    { q: '11² = ?', a: '121' },
-                    { q: '12² = ?', a: '144' },
-                    { q: '13² = ?', a: '169' },
-                    { q: '14² = ?', a: '196' },
-                    { q: '15² = ?', a: '225' },
-                    { q: '16² = ?', a: '256' },
-                    { q: '17² = ?', a: '289' },
-                    { q: '18² = ?', a: '324' },
-                    { q: '19² = ?', a: '361' },
-                    { q: '20² = ?', a: '400' },
-                    // Kubik 1-20
-                    { q: '1³ = ?', a: '1' },
-                    { q: '2³ = ?', a: '8' },
-                    { q: '3³ = ?', a: '27' },
-                    { q: '4³ = ?', a: '64' },
-                    { q: '5³ = ?', a: '125' },
-                    { q: '6³ = ?', a: '216' },
-                    { q: '7³ = ?', a: '343' },
-                    { q: '8³ = ?', a: '512' },
-                    { q: '9³ = ?', a: '729' },
-                    { q: '10³ = ?', a: '1000' },
-                    { q: '11³ = ?', a: '1331' },
-                    { q: '12³ = ?', a: '1728' },
-                    { q: '13³ = ?', a: '2197' },
-                    { q: '14³ = ?', a: '2744' },
-                    { q: '15³ = ?', a: '3375' },
-                    { q: '16³ = ?', a: '4096' },
-                    { q: '17³ = ?', a: '4913' },
-                    { q: '18³ = ?', a: '5832' },
-                    { q: '19³ = ?', a: '6859' },
-                    { q: '20³ = ?', a: '8000' }
+                    { q: '1² = ?', a: '1' }, { q: '2² = ?', a: '4' }, { q: '3² = ?', a: '9' },
+                    { q: '4² = ?', a: '16' }, { q: '5² = ?', a: '25' }, { q: '6² = ?', a: '36' },
+                    { q: '7² = ?', a: '49' }, { q: '8² = ?', a: '64' }, { q: '9² = ?', a: '81' },
+                    { q: '10² = ?', a: '100' }, { q: '11² = ?', a: '121' }, { q: '12² = ?', a: '144' },
+                    { q: '13² = ?', a: '169' }, { q: '14² = ?', a: '196' }, { q: '15² = ?', a: '225' },
+                    { q: '16² = ?', a: '256' }, { q: '17² = ?', a: '289' }, { q: '18² = ?', a: '324' },
+                    { q: '19² = ?', a: '361' }, { q: '20² = ?', a: '400' },
+                    { q: '1³ = ?', a: '1' }, { q: '2³ = ?', a: '8' }, { q: '3³ = ?', a: '27' },
+                    { q: '4³ = ?', a: '64' }, { q: '5³ = ?', a: '125' }, { q: '6³ = ?', a: '216' },
+                    { q: '7³ = ?', a: '343' }, { q: '8³ = ?', a: '512' }, { q: '9³ = ?', a: '729' },
+                    { q: '10³ = ?', a: '1000' }, { q: '11³ = ?', a: '1331' }, { q: '12³ = ?', a: '1728' },
+                    { q: '13³ = ?', a: '2197' }, { q: '14³ = ?', a: '2744' }, { q: '15³ = ?', a: '3375' },
+                    { q: '16³ = ?', a: '4096' }, { q: '17³ = ?', a: '4913' }, { q: '18³ = ?', a: '5832' },
+                    { q: '19³ = ?', a: '6859' }, { q: '20³ = ?', a: '8000' }
                 ]
             },
             'pecahan': {
                 name: 'Pecahan (Desimal & Persen)',
                 data: [
-                    // Desimal 1/2 - 1/10
-                    { q: 'Desimal dari <span class="highlight">1/2</span> ?', a: '0.5' },
-                    { q: 'Desimal dari <span class="highlight">1/3</span> ?', a: '0.333' },
-                    { q: 'Desimal dari <span class="highlight">1/4</span> ?', a: '0.25' },
-                    { q: 'Desimal dari <span class="highlight">1/5</span> ?', a: '0.2' },
-                    { q: 'Desimal dari <span class="highlight">1/6</span> ?', a: '0.166' },
-                    { q: 'Desimal dari <span class="highlight">1/7</span> ?', a: '0.142857' },
-                    { q: 'Desimal dari <span class="highlight">1/8</span> ?', a: '0.125' },
-                    { q: 'Desimal dari <span class="highlight">1/9</span> ?', a: '0.111' },
-                    { q: 'Desimal dari <span class="highlight">1/10</span> ?', a: '0.1' },
-                    // Bonus pecahan
-                    { q: 'Desimal dari <span class="highlight">3/4</span> ?', a: '0.75' },
-                    { q: 'Desimal dari <span class="highlight">3/8</span> ?', a: '0.375' },
-                    { q: 'Desimal dari <span class="highlight">5/8</span> ?', a: '0.625' },
-                    { q: 'Desimal dari <span class="highlight">7/8</span> ?', a: '0.875' },
-                    // Persen 1/2 - 1/10
-                    { q: 'Persen dari <span class="highlight">1/2</span> ?', a: '50%' },
-                    { q: 'Persen dari <span class="highlight">1/3</span> ?', a: '33.33%' },
-                    { q: 'Persen dari <span class="highlight">1/4</span> ?', a: '25%' },
-                    { q: 'Persen dari <span class="highlight">1/5</span> ?', a: '20%' },
-                    { q: 'Persen dari <span class="highlight">1/6</span> ?', a: '16.67%' },
-                    { q: 'Persen dari <span class="highlight">1/7</span> ?', a: '14.28%' },
-                    { q: 'Persen dari <span class="highlight">1/8</span> ?', a: '12.5%' },
-                    { q: 'Persen dari <span class="highlight">1/9</span> ?', a: '11.11%' },
-                    { q: 'Persen dari <span class="highlight">1/10</span> ?', a: '10%' }
+                    { q: 'Desimal dari 1/2 ?', a: '0.5' }, { q: 'Desimal dari 1/3 ?', a: '0.333' },
+                    { q: 'Desimal dari 1/4 ?', a: '0.25' }, { q: 'Desimal dari 1/5 ?', a: '0.2' },
+                    { q: 'Desimal dari 1/6 ?', a: '0.166' }, { q: 'Desimal dari 1/7 ?', a: '0.142857' },
+                    { q: 'Desimal dari 1/8 ?', a: '0.125' }, { q: 'Desimal dari 1/9 ?', a: '0.111' },
+                    { q: 'Desimal dari 1/10 ?', a: '0.1' },
+                    { q: 'Desimal dari 3/4 ?', a: '0.75' }, { q: 'Desimal dari 3/8 ?', a: '0.375' },
+                    { q: 'Desimal dari 5/8 ?', a: '0.625' }, { q: 'Desimal dari 7/8 ?', a: '0.875' },
+                    { q: 'Persen dari 1/2 ?', a: '50%' }, { q: 'Persen dari 1/3 ?', a: '33.33%' },
+                    { q: 'Persen dari 1/4 ?', a: '25%' }, { q: 'Persen dari 1/5 ?', a: '20%' },
+                    { q: 'Persen dari 1/6 ?', a: '16.67%' }, { q: 'Persen dari 1/7 ?', a: '14.28%' },
+                    { q: 'Persen dari 1/8 ?', a: '12.5%' }, { q: 'Persen dari 1/9 ?', a: '11.11%' },
+                    { q: 'Persen dari 1/10 ?', a: '10%' }
                 ]
             },
             'akar': {
                 name: 'Akar Kuadrat',
                 data: [
-                    { q: 'Nilai <span class="highlight">√2</span> (kira-kira) ?', a: '1.41' },
-                    { q: 'Nilai <span class="highlight">√3</span> (kira-kira) ?', a: '1.73' },
-                    { q: 'Nilai <span class="highlight">√5</span> (kira-kira) ?', a: '2.23' },
-                    { q: 'Nilai <span class="highlight">√6</span> (kira-kira) ?', a: '2.45' },
-                    { q: 'Nilai <span class="highlight">√7</span> (kira-kira) ?', a: '2.64' },
-                    { q: 'Nilai <span class="highlight">√10</span> (kira-kira) ?', a: '3.16' },
-                    { q: 'Rumus diagonal ruang kubus menggunakan <span class="highlight">√3</span> = ?', a: '1.73' }
+                    { q: 'Nilai √2 (kira-kira) ?', a: '1.41' }, { q: 'Nilai √3 (kira-kira) ?', a: '1.73' },
+                    { q: 'Nilai √5 (kira-kira) ?', a: '2.23' }, { q: 'Nilai √6 (kira-kira) ?', a: '2.45' },
+                    { q: 'Nilai √7 (kira-kira) ?', a: '2.64' }, { q: 'Nilai √10 (kira-kira) ?', a: '3.16' },
+                    { q: 'Rumus diagonal ruang kubus menggunakan √3 = ?', a: '1.73' }
                 ]
             },
             'trigonometri': {
                 name: 'Trigonometri',
                 data: [
-                    { q: 'sin 0° = ?', a: '0' },
-                    { q: 'sin 30° = ? (desimal)', a: '0.5' },
-                    { q: 'sin 45° = ? (desimal)', a: '0.707' },
-                    { q: 'sin 60° = ? (desimal)', a: '0.866' },
-                    { q: 'sin 90° = ?', a: '1' },
-                    { q: 'cos 0° = ?', a: '1' },
-                    { q: 'cos 30° = ? (desimal)', a: '0.866' },
-                    { q: 'cos 45° = ? (desimal)', a: '0.707' },
-                    { q: 'cos 60° = ? (desimal)', a: '0.5' },
-                    { q: 'cos 90° = ?', a: '0' },
-                    { q: 'tan 0° = ?', a: '0' },
-                    { q: 'tan 30° = ? (desimal)', a: '0.577' },
-                    { q: 'tan 45° = ?', a: '1' },
-                    { q: 'tan 60° = ? (desimal)', a: '1.732' }
+                    { q: 'sin 0° = ?', a: '0' }, { q: 'sin 30° = ? (desimal)', a: '0.5' },
+                    { q: 'sin 45° = ? (desimal)', a: '0.707' }, { q: 'sin 60° = ? (desimal)', a: '0.866' },
+                    { q: 'sin 90° = ?', a: '1' }, { q: 'cos 0° = ?', a: '1' },
+                    { q: 'cos 30° = ? (desimal)', a: '0.866' }, { q: 'cos 45° = ? (desimal)', a: '0.707' },
+                    { q: 'cos 60° = ? (desimal)', a: '0.5' }, { q: 'cos 90° = ?', a: '0' },
+                    { q: 'tan 0° = ?', a: '0' }, { q: 'tan 30° = ? (desimal)', a: '0.577' },
+                    { q: 'tan 45° = ?', a: '1' }, { q: 'tan 60° = ? (desimal)', a: '1.732' }
                 ]
             },
             'faktorial': {
                 name: 'Faktorial',
                 data: [
-                    { q: '3! = ?', a: '6' },
-                    { q: '4! = ?', a: '24' },
-                    { q: '5! = ?', a: '120' },
-                    { q: '6! = ?', a: '720' },
+                    { q: '3! = ?', a: '6' }, { q: '4! = ?', a: '24' },
+                    { q: '5! = ?', a: '120' }, { q: '6! = ?', a: '720' },
                     { q: 'Hasil 5C2 = ?', a: '10' }
                 ]
             },
@@ -493,26 +350,18 @@
                     { q: 'Triple Pythagoras terkecil ?', a: '3,4,5' },
                     { q: 'Triple Pythagoras kedua ?', a: '5,12,13' },
                     { q: 'Triple Pythagoras ketiga ?', a: '8,15,17' },
-                    { q: 'KPK(2,3) = ?', a: '6' },
-                    { q: 'KPK(3,4) = ?', a: '12' },
-                    { q: 'KPK(4,5) = ?', a: '20' },
-                    { q: 'KPK(6,8) = ?', a: '24' },
-                    { q: '12 × 13 = ?', a: '156' },
-                    { q: '14 × 15 = ?', a: '210' },
+                    { q: 'KPK(2,3) = ?', a: '6' }, { q: 'KPK(3,4) = ?', a: '12' },
+                    { q: 'KPK(4,5) = ?', a: '20' }, { q: 'KPK(6,8) = ?', a: '24' },
+                    { q: '12 × 13 = ?', a: '156' }, { q: '14 × 15 = ?', a: '210' },
                     { q: '16 × 17 = ?', a: '272' }
                 ]
             }
         };
 
         // ===== STATE =====
-        let currentTopic = null;
-        let currentMode = null; // 'flashcard' or 'quiz'
-        let flashcardIndex = 0;
-        let quizIndex = 0;
-        let quizScore = 0;
-        let quizTimer = null;
-        let quizTimeLeft = 0;
-        let quizAnswered = false;
+        let currentTopic = null, currentMode = null;
+        let flashcardIndex = 0, quizIndex = 0, quizScore = 0;
+        let quizTimer = null, quizTimeLeft = 0, quizAnswered = false;
 
         // ===== DOM REF =====
         const topicNav = document.getElementById('topicNav');
@@ -538,30 +387,24 @@
             }
         });
 
-        // ===== OVERLAY LOGIC =====
+        // ===== OVERLAY =====
         let countdown = 10;
         let countdownInterval = null;
-
         function closeNotice() {
             clearInterval(countdownInterval);
             noticeOverlay.classList.add('hidden');
         }
-
         function startCountdown() {
             countdownInterval = setInterval(() => {
                 countdown--;
                 timerCount.textContent = countdown;
-                if (countdown <= 0) {
-                    closeNotice();
-                }
+                if (countdown <= 0) closeNotice();
             }, 1000);
         }
-
         followBtn.addEventListener('click', () => {
             window.open('https://www.instagram.com/mfznndii_0605?utm_source=qr', '_blank');
             closeNotice();
         });
-
         startCountdown();
 
         // ===== NAVIGASI TOPIK =====
@@ -575,44 +418,35 @@
                 topicNav.appendChild(btn);
             });
         }
-
         function selectTopic(topicKey) {
             clearQuizTimer();
             currentTopic = topicKey;
             currentMode = null;
-            flashcardIndex = 0;
-            quizIndex = 0;
-            quizScore = 0;
-            quizAnswered = false;
-
+            flashcardIndex = 0; quizIndex = 0; quizScore = 0; quizAnswered = false;
             document.querySelectorAll('.topic-nav button').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.topic === topicKey);
             });
-
             renderModeSelect();
         }
 
-        // ===== RENDER MODE SELECT =====
         function renderModeSelect() {
             const topic = topics[currentTopic];
             if (!topic) return;
-
             content.innerHTML = `
                 <div style="text-align:center; margin-bottom:16px;">
                     <h2 style="font-weight:800; color:var(--red);">${topic.name}</h2>
                     <p style="color:var(--text-secondary);">Pilih mode belajar:</p>
                 </div>
                 <div class="mode-select">
-                    <button id="btnFlashcard">📖 Flashcard</button>
+                    <button id="btnFlashcard">📖 Flashcard (Flip)</button>
                     <button id="btnQuiz">🧠 Quiz (Timer)</button>
                 </div>
             `;
-
             document.getElementById('btnFlashcard').addEventListener('click', () => startFlashcard());
             document.getElementById('btnQuiz').addEventListener('click', () => startQuiz());
         }
 
-        // ===== FLASHCARD =====
+        // ===== FLASHCARD 3D FLIP =====
         function startFlashcard() {
             currentMode = 'flashcard';
             flashcardIndex = 0;
@@ -625,29 +459,43 @@
             const item = data[flashcardIndex];
             const total = data.length;
 
+            // Struktur HTML untuk 3D Flip
             content.innerHTML = `
                 <div class="flashcard-box">
-                    <div class="question">${item.q}</div>
-                    <div id="flashAnswer" class="answer">✅ ${item.a}</div>
+                    <div class="flashcard-scene">
+                        <div class="flashcard-card" id="flashcardCard">
+                            <!-- Sisi Depan -->
+                            <div class="flashcard-face flashcard-front">
+                                <div class="question">${item.q}</div>
+                            </div>
+                            <!-- Sisi Belakang (Jawaban) -->
+                            <div class="flashcard-face flashcard-back">
+                                <div class="answer">✅ ${item.a}</div>
+                            </div>
+                        </div>
+                    </div>
                     <div class="flashcard-controls">
                         <button id="prevBtn" ${flashcardIndex === 0 ? 'disabled' : ''}>◀ Sebelumnya</button>
-                        <button id="revealBtn">🔍 Lihat Jawaban</button>
+                        <button id="flipBtn">🔄 Balik Kartu</button>
                         <button id="nextBtn" ${flashcardIndex === total - 1 ? 'disabled' : ''}>Berikutnya ▶</button>
                     </div>
                     <div class="flashcard-progress">${flashcardIndex + 1} / ${total}</div>
                 </div>
             `;
 
-            const answerDiv = document.getElementById('flashAnswer');
-            const revealBtn = document.getElementById('revealBtn');
+            const card = document.getElementById('flashcardCard');
+            const flipBtn = document.getElementById('flipBtn');
             const prevBtn = document.getElementById('prevBtn');
             const nextBtn = document.getElementById('nextBtn');
 
-            answerDiv.classList.remove('show');
+            // Pastikan kartu kembali ke depan saat navigasi
+            card.classList.remove('flipped');
+            flipBtn.textContent = '🔄 Balik Kartu';
 
-            revealBtn.addEventListener('click', () => {
-                answerDiv.classList.toggle('show');
-                revealBtn.textContent = answerDiv.classList.contains('show') ? '🙈 Sembunyikan' : '🔍 Lihat Jawaban';
+            // Event Flip
+            flipBtn.addEventListener('click', () => {
+                card.classList.toggle('flipped');
+                flipBtn.textContent = card.classList.contains('flipped') ? '↩️ Kembali' : '🔄 Balik Kartu';
             });
 
             prevBtn.addEventListener('click', () => {
@@ -665,12 +513,10 @@
             });
         }
 
-        // ===== QUIZ =====
+        // ===== QUIZ (Sama seperti sebelumnya) =====
         function startQuiz() {
             currentMode = 'quiz';
-            quizIndex = 0;
-            quizScore = 0;
-            quizAnswered = false;
+            quizIndex = 0; quizScore = 0; quizAnswered = false;
             clearQuizTimer();
             renderQuiz();
         }
@@ -728,12 +574,8 @@
                         quizAnswered = true;
                         resultDiv.textContent = '⏰ Waktu habis!';
                         resultDiv.className = 'result wrong';
-                        const correct = item.a;
-                        resultDiv.textContent += ` Jawaban: ${correct}`;
-                        setTimeout(() => {
-                            quizIndex++;
-                            renderQuiz();
-                        }, 2000);
+                        resultDiv.textContent += ` Jawaban: ${item.a}`;
+                        setTimeout(() => { quizIndex++; renderQuiz(); }, 2000);
                     }
                 }
             }, 1000);
@@ -752,39 +594,27 @@
                     resultDiv.textContent = `❌ Salah. Jawaban: ${item.a}`;
                     resultDiv.className = 'result wrong';
                 }
-                setTimeout(() => {
-                    quizIndex++;
-                    renderQuiz();
-                }, 2000);
+                setTimeout(() => { quizIndex++; renderQuiz(); }, 2000);
             }
 
             submitBtn.addEventListener('click', handleAnswer);
-            input.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') handleAnswer();
-            });
+            input.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleAnswer(); });
             skipBtn.addEventListener('click', () => {
                 if (quizAnswered) return;
                 clearQuizTimer();
                 quizAnswered = true;
                 resultDiv.textContent = `⏭️ Dilewati. Jawaban: ${item.a}`;
                 resultDiv.className = 'result wrong';
-                setTimeout(() => {
-                    quizIndex++;
-                    renderQuiz();
-                }, 2000);
+                setTimeout(() => { quizIndex++; renderQuiz(); }, 2000);
             });
         }
 
         function clearQuizTimer() {
-            if (quizTimer) {
-                clearInterval(quizTimer);
-                quizTimer = null;
-            }
+            if (quizTimer) { clearInterval(quizTimer); quizTimer = null; }
         }
 
         // ===== INISIALISASI =====
         buildTopicNav();
-        // Pilih topik pertama
         const firstKey = Object.keys(topics)[0];
         selectTopic(firstKey);
     </script>
