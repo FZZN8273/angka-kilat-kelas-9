@@ -4,49 +4,43 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cheat Sheet MTK 9 – Flashcard & Quiz</title>
-    <!-- Google Font: Poppins -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
     <style>
-        /* ===== ROOT & WARNA OKLCH =====
-           Palet:
-           - Biru (accent): oklch(0.55 0.15 240)
-           - Merah (wrong/peringatan): oklch(0.55 0.2 20)
-           - Hijau (benar/sukses): oklch(0.6 0.15 150)
-           - Background: cerah atau gelap, tidak neon.
-        */
+        /* ===== ROOT – Warna OKLCH non‑neon ===== */
         :root {
-            --bg-body: oklch(0.96 0.01 280);
-            --bg-card: oklch(1 0 0);
+            --bg-body: oklch(0.96 0.02 280);   /* putih kebiruan lembut */
+            --bg-card: oklch(1 0 0);           /* putih */
+            --bg-card-dark: oklch(0.22 0.03 270);
             --text-primary: oklch(0.15 0.02 280);
-            --text-secondary: oklch(0.35 0.02 280);
-            --accent: oklch(0.55 0.15 240);       /* biru */
-            --accent-hover: oklch(0.45 0.18 240);
-            --success: oklch(0.6 0.15 150);       /* hijau */
-            --danger: oklch(0.55 0.2 20);         /* merah */
-            --highlight: oklch(0.88 0.1 100);      /* kuning lembut */
-            --highlight-dark: oklch(0.75 0.1 90);
+            --text-secondary: oklch(0.35 0.03 280);
+            --text-dark: oklch(0.92 0.02 300);
+            /* Biru (akcent) */
+            --accent: oklch(0.55 0.2 240);
+            --accent-hover: oklch(0.45 0.2 240);
+            /* Hijau (benar) */
+            --green: oklch(0.6 0.2 150);
+            /* Merah (salah/warning) */
+            --red: oklch(0.6 0.2 20);
+            /* Highlight kuning lembut */
+            --highlight: oklch(0.92 0.15 100);
+            --highlight-dark: oklch(0.75 0.12 90);
             --shadow: 0 8px 20px oklch(0 0 0 / 0.08);
             --radius: 16px;
             --transition: 0.3s ease;
             --border-color: oklch(0.8 0.02 280);
-            --modal-bg: oklch(1 0 0 / 0.95);
         }
 
-        /* Dark mode */
         [data-theme="dark"] {
-            --bg-body: oklch(0.18 0.02 280);
-            --bg-card: oklch(0.25 0.03 270);
+            --bg-body: oklch(0.18 0.03 280);
+            --bg-card: oklch(0.25 0.04 270);
             --text-primary: oklch(0.92 0.02 300);
-            --text-secondary: oklch(0.75 0.02 300);
-            --accent: oklch(0.6 0.18 240);
+            --text-secondary: oklch(0.75 0.03 300);
+            --accent: oklch(0.6 0.2 240);
             --accent-hover: oklch(0.5 0.2 240);
-            --success: oklch(0.6 0.15 150);
-            --danger: oklch(0.55 0.2 20);
-            --highlight: oklch(0.75 0.1 90);
-            --highlight-dark: oklch(0.65 0.15 90);
+            --highlight: oklch(0.75 0.15 90);
+            --highlight-dark: oklch(0.65 0.2 90);
             --shadow: 0 8px 20px oklch(0 0 0 / 0.5);
-            --border-color: oklch(0.4 0.02 270);
-            --modal-bg: oklch(0.25 0.03 270 / 0.95);
+            --border-color: oklch(0.4 0.03 270);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -61,104 +55,9 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            position: relative;
         }
 
-        /* ===== OVERLAY MODAL ===== */
-        #noticeOverlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: oklch(0 0 0 / 0.6);
-            backdrop-filter: blur(6px);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-            opacity: 1;
-            transition: opacity 0.5s ease;
-        }
-        #noticeOverlay.hidden {
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .notice-box {
-            background: var(--modal-bg);
-            border-radius: var(--radius);
-            padding: 32px 28px;
-            max-width: 420px;
-            width: 90%;
-            box-shadow: 0 20px 40px oklch(0 0 0 / 0.2);
-            text-align: center;
-            border: 1px solid var(--border-color);
-            transform: scale(1);
-            transition: transform 0.3s ease;
-        }
-        .notice-box:hover {
-            transform: scale(1.02);
-        }
-
-        .notice-box h2 {
-            font-size: 1.4rem;
-            margin-bottom: 8px;
-            color: var(--accent);
-        }
-        .notice-box p {
-            font-size: 0.95rem;
-            color: var(--text-secondary);
-            margin-bottom: 16px;
-            line-height: 1.5;
-        }
-        .notice-box .ig-link {
-            display: inline-block;
-            margin: 8px 0 16px;
-            padding: 8px 16px;
-            background: var(--accent);
-            color: white;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: background var(--transition), transform 0.2s;
-        }
-        .notice-box .ig-link:hover {
-            background: var(--accent-hover);
-            transform: scale(1.05);
-        }
-        .notice-box .countdown {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--accent);
-            margin: 12px 0;
-        }
-        .notice-box .follow-btn {
-            padding: 10px 32px;
-            border: none;
-            border-radius: 30px;
-            background: var(--success);
-            color: white;
-            font-weight: 600;
-            cursor: pointer;
-            font-size: 1rem;
-            transition: background var(--transition), transform 0.2s;
-            margin-top: 8px;
-        }
-        .notice-box .follow-btn:hover {
-            background: oklch(0.5 0.15 150);
-            transform: scale(1.05);
-        }
-        .notice-box .follow-btn:active {
-            transform: scale(0.95);
-        }
-        .notice-box .small-note {
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            margin-top: 12px;
-        }
-
-        /* ===== HEADER ===== */
+        /* HEADER */
         header {
             width: 100%;
             max-width: 1000px;
@@ -174,11 +73,10 @@
         header h1 {
             font-size: 1.6rem;
             font-weight: 700;
-            background: linear-gradient(135deg, var(--accent), oklch(0.6 0.2 20));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: var(--accent);
         }
+
+        /* Theme toggle */
         .theme-toggle {
             display: flex;
             align-items: center;
@@ -193,254 +91,153 @@
         }
         .switch input { opacity: 0; width: 0; height: 0; }
         .slider {
-            position: absolute;
-            cursor: pointer;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: var(--text-secondary);
-            transition: var(--transition);
-            border-radius: 22px;
+            position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--text-secondary); transition: var(--transition); border-radius: 22px;
         }
         .slider::before {
-            content: "";
-            position: absolute;
-            height: 16px;
-            width: 16px;
-            left: 3px; bottom: 3px;
-            background: white;
-            transition: var(--transition);
-            border-radius: 50%;
+            content: ""; position: absolute; height: 16px; width: 16px; left: 3px; bottom: 3px;
+            background: white; transition: var(--transition); border-radius: 50%;
         }
         input:checked + .slider { background: var(--accent); }
         input:checked + .slider::before { transform: translateX(22px); }
 
-        /* ===== NAVIGASI TOPIK ===== */
+        /* ===== OVERLAY NOTICE ===== */
+        #noticeOverlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            backdrop-filter: blur(8px);
+            background: oklch(0 0 0 / 0.4);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 9999;
+        }
+        .notice-box {
+            background: var(--bg-card);
+            padding: 30px 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            max-width: 460px; width: 90%;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: transform var(--transition);
+        }
+        .notice-box:hover { transform: scale(1.01); }
+        .notice-box h2 { font-size: 1.4rem; margin-bottom: 8px; color: var(--accent); }
+        .notice-box p { font-size: 0.95rem; margin-bottom: 12px; color: var(--text-secondary); }
+        .notice-box .ig-link {
+            display: inline-block;
+            background: var(--accent); color: white; padding: 8px 16px;
+            border-radius: 30px; text-decoration: none; font-weight: 600;
+            margin: 8px 0; transition: background var(--transition);
+        }
+        .notice-box .ig-link:hover { background: var(--accent-hover); transform: scale(1.02); }
+        .notice-box .timer-countdown { font-size: 2rem; font-weight: 700; color: var(--accent); margin: 8px 0; }
+        .notice-box button {
+            padding: 10px 30px; border: none; border-radius: 30px;
+            background: var(--green); color: white; font-weight: 700; font-size: 1rem;
+            cursor: pointer; transition: all var(--transition); margin-top: 12px;
+        }
+        .notice-box button:hover { transform: scale(1.05); opacity: 0.9; }
+
+        /* NAVIGASI TOPIK */
         .topic-nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 24px;
-            justify-content: center;
+            display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; justify-content: center;
         }
         .topic-nav button {
-            padding: 8px 20px;
-            border: 2px solid var(--border-color);
-            border-radius: 30px;
-            background: var(--bg-card);
-            color: var(--text-primary);
-            font-weight: 600;
-            cursor: pointer;
-            transition: all var(--transition);
-            font-family: inherit;
-            font-size: 0.9rem;
+            padding: 8px 20px; border: 2px solid var(--border-color); border-radius: 30px;
+            background: var(--bg-card); color: var(--text-primary); font-weight: 600;
+            cursor: pointer; transition: all var(--transition); font-family: inherit; font-size: 0.9rem;
         }
-        .topic-nav button:hover {
-            background: var(--accent);
-            color: white;
-            transform: translateY(-3px);
-            border-color: var(--accent);
-        }
-        .topic-nav button.active {
-            background: var(--accent);
-            color: white;
-            border-color: var(--accent);
-        }
+        .topic-nav button:hover { background: var(--accent); color: white; transform: translateY(-2px); border-color: var(--accent); }
+        .topic-nav button.active { background: var(--accent); color: white; border-color: var(--accent); }
 
-        /* ===== MODE PILIHAN ===== */
+        /* MODE PILIHAN */
         .mode-select {
-            display: flex;
-            gap: 16px;
-            margin-bottom: 20px;
-            justify-content: center;
+            display: flex; gap: 16px; margin-bottom: 20px; justify-content: center;
         }
         .mode-select button {
-            padding: 10px 30px;
-            border: none;
-            border-radius: 30px;
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            background: var(--bg-card);
-            color: var(--text-primary);
-            border: 2px solid var(--border-color);
-            transition: all var(--transition);
-            font-family: inherit;
+            padding: 10px 30px; border: none; border-radius: 30px; font-weight: 600; font-size: 1rem;
+            cursor: pointer; background: var(--bg-card); color: var(--text-primary);
+            border: 2px solid var(--border-color); transition: all var(--transition); font-family: inherit;
         }
-        .mode-select button:hover {
-            background: var(--accent);
-            color: white;
-            transform: scale(1.05);
-        }
-        .mode-select button.active-mode {
-            background: var(--accent);
-            color: white;
-            border-color: var(--accent);
-        }
+        .mode-select button:hover { background: var(--accent); color: white; transform: scale(1.05); }
+        .mode-select button.active-mode { background: var(--accent); color: white; border-color: var(--accent); }
 
-        /* ===== KONTEN ===== */
+        /* KONTEN UTAMA */
         #content {
-            width: 100%;
-            max-width: 800px;
-            min-height: 400px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            width: 100%; max-width: 800px; min-height: 400px; display: flex; flex-direction: column; align-items: center;
         }
 
-        /* Flashcard */
-        .flashcard-box {
-            background: var(--bg-card);
-            border-radius: var(--radius);
-            padding: 30px 24px;
-            box-shadow: var(--shadow);
-            width: 100%;
-            max-width: 600px;
-            transition: transform var(--transition);
-            border: 1px solid var(--border-color);
+        /* ===== FLASHCARD 3D FLIP ===== */
+        .flip-container {
+            perspective: 1000px;
+            width: 100%; max-width: 500px; height: 300px;
+            margin: 0 auto 20px;
         }
-        .flashcard-box:hover { transform: translateY(-4px); }
-        .flashcard-box .question {
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin-bottom: 16px;
-            line-height: 1.6;
+        .flip-card {
+            position: relative; width: 100%; height: 100%;
+            transition: transform 0.6s; transform-style: preserve-3d;
         }
-        .flashcard-box .answer {
-            font-size: 1.1rem;
-            margin-bottom: 20px;
-            padding: 12px;
-            background: var(--bg-body);
-            border-radius: 8px;
-            border-left: 4px solid var(--accent);
-            display: none;
+        .flip-card.flipped { transform: rotateY(180deg); }
+        .flip-front, .flip-back {
+            position: absolute; width: 100%; height: 100%;
+            backface-visibility: hidden; border-radius: var(--radius);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            padding: 20px; text-align: center;
+            background: var(--bg-card); border: 1px solid var(--border-color); box-shadow: var(--shadow);
         }
-        .flashcard-box .answer.show { display: block; }
+        .flip-front { color: var(--text-primary); }
+        .flip-back { transform: rotateY(180deg); background: var(--bg-card); color: var(--text-primary); border-color: var(--accent); }
+        .flip-back .answer { font-size: 1.2rem; font-weight: 600; color: var(--green); }
+
         .flashcard-controls {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            justify-content: center;
+            display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 10px;
         }
         .flashcard-controls button {
-            padding: 8px 20px;
-            border: none;
-            border-radius: 20px;
-            font-weight: 600;
-            cursor: pointer;
-            background: var(--bg-body);
-            color: var(--text-primary);
-            border: 1px solid var(--border-color);
-            transition: all var(--transition);
-            font-family: inherit;
+            padding: 8px 20px; border: none; border-radius: 20px; font-weight: 600; cursor: pointer;
+            background: var(--bg-body); color: var(--text-primary); border: 1px solid var(--border-color);
+            transition: all var(--transition); font-family: inherit;
         }
-        .flashcard-controls button:hover {
-            background: var(--accent);
-            color: white;
-            transform: scale(1.02);
-        }
-        .flashcard-controls button:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            transform: none;
-        }
-        .flashcard-progress {
-            margin-top: 12px;
-            text-align: center;
-            font-weight: 600;
-            color: var(--text-secondary);
-        }
+        .flashcard-controls button:hover { background: var(--accent); color: white; transform: scale(1.02); }
+        .flashcard-controls button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        .flashcard-progress { margin-top: 12px; font-weight: 600; color: var(--text-secondary); text-align: center; }
 
-        /* Quiz */
+        /* Auto‑play indicator */
+        .auto-indicator { font-size: 0.9rem; color: var(--text-secondary); margin-top: 6px; }
+
+        /* ===== QUIZ ===== */
         .quiz-box {
-            background: var(--bg-card);
-            border-radius: var(--radius);
-            padding: 30px 24px;
-            box-shadow: var(--shadow);
-            width: 100%;
-            max-width: 600px;
-            border: 1px solid var(--border-color);
+            background: var(--bg-card); border-radius: var(--radius); padding: 30px 24px;
+            box-shadow: var(--shadow); width: 100%; max-width: 600px; border: 1px solid var(--border-color);
         }
-        .quiz-box .question {
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin-bottom: 12px;
-        }
-        .quiz-box .timer {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--accent);
-            margin-bottom: 12px;
-        }
-        .quiz-box .timer.warning { color: var(--danger); }
+        .quiz-box .question { font-size: 1.2rem; font-weight: 600; margin-bottom: 12px; }
+        .quiz-box .timer { font-size: 1.5rem; font-weight: 700; color: var(--accent); margin-bottom: 12px; }
+        .quiz-box .timer.warning { color: var(--red); }
         .quiz-box input[type="text"] {
-            width: 100%;
-            padding: 12px 16px;
-            border: 2px solid var(--border-color);
-            border-radius: 10px;
-            font-size: 1rem;
-            background: var(--bg-body);
-            color: var(--text-primary);
-            font-family: inherit;
-            transition: border-color var(--transition);
-            margin-bottom: 12px;
+            width: 100%; padding: 12px 16px; border: 2px solid var(--border-color); border-radius: 10px;
+            font-size: 1rem; background: var(--bg-body); color: var(--text-primary); font-family: inherit;
+            transition: border-color var(--transition); margin-bottom: 12px;
         }
-        .quiz-box input:focus {
-            outline: none;
-            border-color: var(--accent);
-        }
-        .quiz-box .quiz-actions {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
+        .quiz-box input:focus { outline: none; border-color: var(--accent); }
+        .quiz-box .quiz-actions { display: flex; gap: 12px; flex-wrap: wrap; }
         .quiz-box .quiz-actions button {
-            padding: 10px 24px;
-            border: none;
-            border-radius: 20px;
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            background: var(--accent);
-            color: white;
-            transition: all var(--transition);
+            padding: 10px 24px; border: none; border-radius: 20px; font-weight: 600; font-size: 1rem;
+            cursor: pointer; background: var(--accent); color: white; transition: all var(--transition);
             font-family: inherit;
         }
-        .quiz-box .quiz-actions button:hover {
-            background: var(--accent-hover);
-            transform: scale(1.02);
-        }
-        .quiz-box .quiz-actions button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-            transform: none;
-        }
-        .quiz-box .result {
-            margin-top: 12px;
-            font-weight: 600;
-        }
-        .quiz-box .result.correct { color: var(--success); }
-        .quiz-box .result.wrong { color: var(--danger); }
-        .quiz-box .score {
-            margin-top: 12px;
-            font-size: 1.1rem;
-            font-weight: 600;
-        }
+        .quiz-box .quiz-actions button:hover { background: var(--accent-hover); transform: scale(1.02); }
+        .quiz-box .quiz-actions button:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+        .quiz-box .result { margin-top: 12px; font-weight: 600; }
+        .quiz-box .result.correct { color: var(--green); }
+        .quiz-box .result.wrong { color: var(--red); }
+        .quiz-box .score { margin-top: 12px; font-size: 1.1rem; font-weight: 600; }
 
-        /* Highlight */
         .highlight {
-            background: var(--highlight);
-            padding: 0 4px;
-            border-radius: 4px;
-            font-weight: 700;
+            background: var(--highlight); padding: 0 4px; border-radius: 4px; font-weight: 700;
         }
-        [data-theme="dark"] .highlight {
-            background: var(--highlight-dark);
-        }
+        [data-theme="dark"] .highlight { background: var(--highlight-dark); }
 
-        /* Responsif */
         @media (max-width: 640px) {
-            header h1 { font-size: 1.2rem; }
-            .topic-nav button { font-size: 0.8rem; padding: 6px 14px; }
-            .flashcard-box, .quiz-box { padding: 20px 16px; }
+            .flip-container { height: 220px; }
+            .notice-box { padding: 20px; }
         }
     </style>
 </head>
@@ -449,20 +246,17 @@
     <!-- ===== OVERLAY NOTICE ===== -->
     <div id="noticeOverlay">
         <div class="notice-box">
-            <h2>📢 Mutualan Yuk!</h2>
-            <p>Dukung developer dengan follow Instagram.<br />
-            Estimasi follback <strong>&lt; 18 jam</strong> – pasti difollback kok! 😊</p>
-            <a class="ig-link" href="https://www.instagram.com/mfznndii_0605?utm_source=qr" target="_blank">
-                📷 @mfznndii_0605
-            </a>
-            <div class="countdown" id="countdownDisplay">10</div>
-            <p style="font-size:0.9rem;">Materi akan terbuka otomatis dalam <strong>10 detik</strong></p>
-            <button class="follow-btn" id="followBtn">✅ Saya sudah follow</button>
-            <p class="small-note">*Klik tombol di atas untuk segera membuka materi</p>
+            <h2>🤝 Mutualan Yuk!</h2>
+            <p>Dukung developer dengan follow IG:<br />
+                <a class="ig-link" href="https://www.instagram.com/mfznndii_0605?utm_source=qr" target="_blank">@mfznndii_0605</a>
+            </p>
+            <p style="font-size:0.9rem; color:var(--text-secondary);">Estimasi follback &lt; 18 jam, pasti difollback kok! 😉</p>
+            <div class="timer-countdown" id="countdownNotice">10</div>
+            <p style="font-size:0.8rem; color:var(--text-secondary);">Membuka materi otomatis...</p>
+            <button id="followBtn">✅ Sudah Follow</button>
         </div>
     </div>
 
-    <!-- ===== HEADER ===== -->
     <header>
         <h1>📘 Cheat Sheet MTK 9</h1>
         <div class="theme-toggle">
@@ -475,50 +269,11 @@
         </div>
     </header>
 
-    <!-- ===== NAVIGASI TOPIK ===== -->
     <nav class="topic-nav" id="topicNav"></nav>
-
-    <!-- ===== KONTEN UTAMA ===== -->
     <div id="content"></div>
 
     <script>
-        // ===== NOTICE OVERLAY =====
-        (function() {
-            const overlay = document.getElementById('noticeOverlay');
-            const countdownEl = document.getElementById('countdownDisplay');
-            const followBtn = document.getElementById('followBtn');
-            let countdown = 10;
-            let timer = null;
-
-            function closeOverlay() {
-                if (timer) { clearInterval(timer); timer = null; }
-                overlay.classList.add('hidden');
-            }
-
-            function startCountdown() {
-                timer = setInterval(() => {
-                    countdown--;
-                    countdownEl.textContent = countdown;
-                    if (countdown <= 0) {
-                        clearInterval(timer);
-                        timer = null;
-                        closeOverlay();
-                    }
-                }, 1000);
-            }
-
-            // Tombol follow langsung tutup overlay
-            followBtn.addEventListener('click', () => {
-                closeOverlay();
-            });
-
-            // Mulai countdown
-            startCountdown();
-
-            // Jika user klik di luar modal (tapi tidak akan karena overlay backdrop) – abaikan
-        })();
-
-        // ===== DATA MATERI =====
+        // ===== DATA MATERI (7 TOPIK) =====
         const topics = {
             'pangkat': {
                 name: 'Pangkat Dua & Tiga',
@@ -549,12 +304,12 @@
             'akar': {
                 name: 'Akar Kuadrat',
                 data: [
-                    { q: 'Nilai <span class="highlight">√2</span> (kira-kira) ?', a: '1.41' },
-                    { q: 'Nilai <span class="highlight">√3</span> (kira-kira) ?', a: '1.73' },
-                    { q: 'Nilai <span class="highlight">√5</span> (kira-kira) ?', a: '2.23' },
-                    { q: 'Nilai <span class="highlight">√6</span> (kira-kira) ?', a: '2.45' },
-                    { q: 'Nilai <span class="highlight">√7</span> (kira-kira) ?', a: '2.64' },
-                    { q: 'Nilai <span class="highlight">√10</span> (kira-kira) ?', a: '3.16' }
+                    { q: 'Nilai <span class="highlight">√2</span> (kira‑kira) ?', a: '1.41' },
+                    { q: 'Nilai <span class="highlight">√3</span> (kira‑kira) ?', a: '1.73' },
+                    { q: 'Nilai <span class="highlight">√5</span> (kira‑kira) ?', a: '2.23' },
+                    { q: 'Nilai <span class="highlight">√6</span> (kira‑kira) ?', a: '2.45' },
+                    { q: 'Nilai <span class="highlight">√7</span> (kira‑kira) ?', a: '2.64' },
+                    { q: 'Nilai <span class="highlight">√10</span> (kira‑kira) ?', a: '3.16' }
                 ]
             },
             'trigonometri': {
@@ -607,7 +362,43 @@
             }
         };
 
-        // ===== STATE =====
+        // ===== NOTICE MANAGEMENT =====
+        const overlay = document.getElementById('noticeOverlay');
+        const countdownEl = document.getElementById('countdownNotice');
+        const followBtn = document.getElementById('followBtn');
+        let countdown = 10;
+        let countdownInterval;
+
+        function closeNotice() {
+            clearInterval(countdownInterval);
+            overlay.style.display = 'none';
+            // Init aplikasi
+            initApp();
+        }
+
+        function startCountdown() {
+            countdown = 10;
+            countdownEl.textContent = countdown;
+            countdownInterval = setInterval(() => {
+                countdown--;
+                countdownEl.textContent = countdown;
+                if (countdown <= 0) {
+                    closeNotice();
+                }
+            }, 1000);
+        }
+
+        followBtn.addEventListener('click', () => {
+            // Buka link IG di tab baru? Atau langsung close?
+            // Lebih baik close notice dan buka IG di tab baru.
+            window.open('https://www.instagram.com/mfznndii_0605?utm_source=qr', '_blank');
+            closeNotice();
+        });
+
+        // Mulai countdown
+        startCountdown();
+
+        // ===== STATE APP =====
         let currentTopic = null;
         let currentMode = null;
         let flashcardIndex = 0;
@@ -616,8 +407,9 @@
         let quizTimer = null;
         let quizTimeLeft = 0;
         let quizAnswered = false;
+        let autoPlayInterval = null;
+        let isAutoPlaying = false;
 
-        // ===== DOM =====
         const topicNav = document.getElementById('topicNav');
         const content = document.getElementById('content');
         const themeSwitch = document.getElementById('themeSwitch');
@@ -638,7 +430,7 @@
             }
         });
 
-        // ===== NAV =====
+        // ===== NAVIGASI TOPIK =====
         function buildTopicNav() {
             topicNav.innerHTML = '';
             Object.keys(topics).forEach(key => {
@@ -652,6 +444,7 @@
 
         function selectTopic(topicKey) {
             clearQuizTimer();
+            stopAutoPlay();
             currentTopic = topicKey;
             currentMode = null;
             flashcardIndex = 0;
@@ -666,14 +459,13 @@
             renderModeSelect();
         }
 
-        // ===== MODE SELECT =====
         function renderModeSelect() {
             const topic = topics[currentTopic];
             if (!topic) return;
 
             content.innerHTML = `
                 <div style="text-align:center; margin-bottom:16px;">
-                    <h2 style="font-weight:600;">${topic.name}</h2>
+                    <h2 style="font-weight:600; color:var(--accent);">${topic.name}</h2>
                     <p style="color:var(--text-secondary);">Pilih mode belajar:</p>
                 </div>
                 <div class="mode-select">
@@ -682,14 +474,15 @@
                 </div>
             `;
 
-            document.getElementById('btnFlashcard').addEventListener('click', () => startFlashcard());
-            document.getElementById('btnQuiz').addEventListener('click', () => startQuiz());
+            document.getElementById('btnFlashcard').addEventListener('click', startFlashcard);
+            document.getElementById('btnQuiz').addEventListener('click', startQuiz);
         }
 
-        // ===== FLASHCARD =====
+        // ===== FLASHCARD 3D FLIP + AUTO-PLAY =====
         function startFlashcard() {
             currentMode = 'flashcard';
             flashcardIndex = 0;
+            stopAutoPlay();
             renderFlashcard();
         }
 
@@ -700,43 +493,106 @@
             const total = data.length;
 
             content.innerHTML = `
-                <div class="flashcard-box">
-                    <div class="question">${item.q}</div>
-                    <div id="flashAnswer" class="answer">✅ ${item.a}</div>
-                    <div class="flashcard-controls">
-                        <button id="prevBtn" ${flashcardIndex === 0 ? 'disabled' : ''}>◀ Sebelumnya</button>
-                        <button id="revealBtn">🔍 Lihat Jawaban</button>
-                        <button id="nextBtn" ${flashcardIndex === total - 1 ? 'disabled' : ''}>Berikutnya ▶</button>
+                <div class="flip-container" id="flipContainer">
+                    <div class="flip-card" id="flipCard">
+                        <div class="flip-front">
+                            <h3 style="font-weight:600; margin-bottom:12px;">Pertanyaan</h3>
+                            <div style="font-size:1.1rem;">${item.q}</div>
+                        </div>
+                        <div class="flip-back">
+                            <h3 style="font-weight:600; margin-bottom:12px; color:var(--accent);">Jawaban</h3>
+                            <div class="answer">${item.a}</div>
+                        </div>
                     </div>
-                    <div class="flashcard-progress">${flashcardIndex + 1} / ${total}</div>
                 </div>
+                <div class="flashcard-controls">
+                    <button id="prevBtn" ${flashcardIndex === 0 ? 'disabled' : ''}>◀ Sebelumnya</button>
+                    <button id="flipBtn">🔄 Balik</button>
+                    <button id="nextBtn" ${flashcardIndex === total - 1 ? 'disabled' : ''}>Berikutnya ▶</button>
+                    <button id="autoBtn">▶ Auto Play</button>
+                </div>
+                <div class="flashcard-progress">${flashcardIndex + 1} / ${total}</div>
+                <div class="auto-indicator" id="autoIndicator">${isAutoPlaying ? '⏸️ Auto play aktif' : '⏹️ Auto play mati'}</div>
             `;
 
-            const answerDiv = document.getElementById('flashAnswer');
-            const revealBtn = document.getElementById('revealBtn');
+            const flipCard = document.getElementById('flipCard');
+            const flipBtn = document.getElementById('flipBtn');
             const prevBtn = document.getElementById('prevBtn');
             const nextBtn = document.getElementById('nextBtn');
+            const autoBtn = document.getElementById('autoBtn');
+            const autoIndicator = document.getElementById('autoIndicator');
 
-            answerDiv.classList.remove('show');
-
-            revealBtn.addEventListener('click', () => {
-                answerDiv.classList.toggle('show');
-                revealBtn.textContent = answerDiv.classList.contains('show') ? '🙈 Sembunyikan' : '🔍 Lihat Jawaban';
+            // Flip manual
+            flipBtn.addEventListener('click', () => {
+                flipCard.classList.toggle('flipped');
+            });
+            // Klik kartu juga flip
+            document.getElementById('flipContainer').addEventListener('click', () => {
+                flipCard.classList.toggle('flipped');
             });
 
+            // Navigasi
             prevBtn.addEventListener('click', () => {
                 if (flashcardIndex > 0) {
                     flashcardIndex--;
                     renderFlashcard();
                 }
             });
-
             nextBtn.addEventListener('click', () => {
                 if (flashcardIndex < total - 1) {
                     flashcardIndex++;
                     renderFlashcard();
                 }
             });
+
+            // Auto Play
+            autoBtn.addEventListener('click', () => {
+                if (isAutoPlaying) {
+                    stopAutoPlay();
+                    autoBtn.textContent = '▶ Auto Play';
+                    autoIndicator.textContent = '⏹️ Auto play mati';
+                } else {
+                    startAutoPlay();
+                    autoBtn.textContent = '⏸️ Stop';
+                    autoIndicator.textContent = '⏸️ Auto play aktif';
+                }
+            });
+
+            // Reset flip saat berganti kartu (opsional)
+            if (flipCard) flipCard.classList.remove('flipped');
+        }
+
+        function startAutoPlay() {
+            if (isAutoPlaying) return;
+            isAutoPlaying = true;
+            autoPlayInterval = setInterval(() => {
+                // Flip dulu
+                const flipCard = document.getElementById('flipCard');
+                if (flipCard) flipCard.classList.toggle('flipped');
+                // Setelah 2 detik, pindah kartu
+                setTimeout(() => {
+                    const data = topics[currentTopic].data;
+                    if (flashcardIndex < data.length - 1) {
+                        flashcardIndex++;
+                        renderFlashcard();
+                    } else {
+                        // Selesai, stop auto
+                        stopAutoPlay();
+                        const btn = document.querySelector('#autoBtn');
+                        if (btn) btn.textContent = '▶ Auto Play';
+                        const ind = document.getElementById('autoIndicator');
+                        if (ind) ind.textContent = '⏹️ Auto play mati';
+                    }
+                }, 2000);
+            }, 4000); // total 4 detik per kartu
+        }
+
+        function stopAutoPlay() {
+            if (autoPlayInterval) {
+                clearInterval(autoPlayInterval);
+                autoPlayInterval = null;
+            }
+            isAutoPlaying = false;
         }
 
         // ===== QUIZ =====
@@ -803,10 +659,7 @@
                         resultDiv.textContent = '⏰ Waktu habis!';
                         resultDiv.className = 'result wrong';
                         resultDiv.textContent += ` Jawaban: ${item.a}`;
-                        setTimeout(() => {
-                            quizIndex++;
-                            renderQuiz();
-                        }, 2000);
+                        setTimeout(() => { quizIndex++; renderQuiz(); }, 2000);
                     }
                 }
             }, 1000);
@@ -825,40 +678,34 @@
                     resultDiv.textContent = `❌ Salah. Jawaban: ${item.a}`;
                     resultDiv.className = 'result wrong';
                 }
-                setTimeout(() => {
-                    quizIndex++;
-                    renderQuiz();
-                }, 2000);
+                setTimeout(() => { quizIndex++; renderQuiz(); }, 2000);
             }
 
             submitBtn.addEventListener('click', handleAnswer);
-            input.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') handleAnswer();
-            });
+            input.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleAnswer(); });
             skipBtn.addEventListener('click', () => {
                 if (quizAnswered) return;
                 clearQuizTimer();
                 quizAnswered = true;
                 resultDiv.textContent = `⏭️ Dilewati. Jawaban: ${item.a}`;
                 resultDiv.className = 'result wrong';
-                setTimeout(() => {
-                    quizIndex++;
-                    renderQuiz();
-                }, 2000);
+                setTimeout(() => { quizIndex++; renderQuiz(); }, 2000);
             });
         }
 
         function clearQuizTimer() {
-            if (quizTimer) {
-                clearInterval(quizTimer);
-                quizTimer = null;
-            }
+            if (quizTimer) { clearInterval(quizTimer); quizTimer = null; }
         }
 
-        // ===== INISIALISASI =====
-        buildTopicNav();
-        const firstKey = Object.keys(topics)[0];
-        selectTopic(firstKey);
+        // ===== INISIALISASI SETELAH NOTICE =====
+        function initApp() {
+            buildTopicNav();
+            const firstKey = Object.keys(topics)[0];
+            selectTopic(firstKey);
+        }
+
+        // Jika notice ditutup sebelum countdown, initApp sudah dipanggil di closeNotice.
+        // Pastikan tidak double init.
     </script>
 </body>
 </html>
