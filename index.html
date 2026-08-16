@@ -4,53 +4,52 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cheat Sheet MTK 9 – Flashcard & Quiz</title>
-    <!-- Google Font: Poppins (elegan dan nyaman dibaca) -->
+    <!-- Google Font: Poppins -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
     <style>
-        /* ===== ROOT & WARNA OKLCH (tanpa neon) =====
-           Dipilih warna dengan kroma rendah & hue yang menenangkan:
-           - background: biru sangat muda (oklch 0.97 0.01 250)
-           - card: putih lembut (oklch 1 0 0)
-           - accent: biru sedang (oklch 0.6 0.12 240)
-           - highlight: kuning pastel (oklch 0.92 0.08 100)
-           - dark mode: latar gelap kebiruan (oklch 0.2 0.02 260)
+        /* ===== ROOT & WARNA OKLCH =====
+           Palet:
+           - Biru (accent): oklch(0.55 0.15 240)
+           - Merah (wrong/peringatan): oklch(0.55 0.2 20)
+           - Hijau (benar/sukses): oklch(0.6 0.15 150)
+           - Background: cerah atau gelap, tidak neon.
         */
         :root {
-            --bg-body: oklch(0.97 0.01 250);
+            --bg-body: oklch(0.96 0.01 280);
             --bg-card: oklch(1 0 0);
             --text-primary: oklch(0.15 0.02 280);
-            --text-secondary: oklch(0.35 0.03 280);
-            --accent: oklch(0.6 0.12 240);
-            --accent-hover: oklch(0.55 0.15 240);
-            --highlight: oklch(0.92 0.08 100);
+            --text-secondary: oklch(0.35 0.02 280);
+            --accent: oklch(0.55 0.15 240);       /* biru */
+            --accent-hover: oklch(0.45 0.18 240);
+            --success: oklch(0.6 0.15 150);       /* hijau */
+            --danger: oklch(0.55 0.2 20);         /* merah */
+            --highlight: oklch(0.88 0.1 100);      /* kuning lembut */
             --highlight-dark: oklch(0.75 0.1 90);
-            --shadow: 0 6px 18px oklch(0 0 0 / 0.07);
-            --border-color: oklch(0.8 0.02 280);
+            --shadow: 0 8px 20px oklch(0 0 0 / 0.08);
             --radius: 16px;
             --transition: 0.3s ease;
-            --footer-bg: oklch(0.9 0.02 280);
+            --border-color: oklch(0.8 0.02 280);
+            --modal-bg: oklch(1 0 0 / 0.95);
         }
 
-        /* Dark mode – semua warna menyesuaikan */
+        /* Dark mode */
         [data-theme="dark"] {
-            --bg-body: oklch(0.2 0.02 260);
-            --bg-card: oklch(0.27 0.03 260);
+            --bg-body: oklch(0.18 0.02 280);
+            --bg-card: oklch(0.25 0.03 270);
             --text-primary: oklch(0.92 0.02 300);
-            --text-secondary: oklch(0.75 0.03 300);
-            --accent: oklch(0.65 0.15 240);
-            --accent-hover: oklch(0.55 0.2 240);
+            --text-secondary: oklch(0.75 0.02 300);
+            --accent: oklch(0.6 0.18 240);
+            --accent-hover: oklch(0.5 0.2 240);
+            --success: oklch(0.6 0.15 150);
+            --danger: oklch(0.55 0.2 20);
             --highlight: oklch(0.75 0.1 90);
             --highlight-dark: oklch(0.65 0.15 90);
-            --shadow: 0 6px 18px oklch(0 0 0 / 0.5);
-            --border-color: oklch(0.4 0.03 270);
-            --footer-bg: oklch(0.22 0.02 260);
+            --shadow: 0 8px 20px oklch(0 0 0 / 0.5);
+            --border-color: oklch(0.4 0.02 270);
+            --modal-bg: oklch(0.25 0.03 270 / 0.95);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Poppins', sans-serif;
@@ -62,9 +61,104 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            position: relative;
         }
 
-        /* HEADER */
+        /* ===== OVERLAY MODAL ===== */
+        #noticeOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: oklch(0 0 0 / 0.6);
+            backdrop-filter: blur(6px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+        #noticeOverlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .notice-box {
+            background: var(--modal-bg);
+            border-radius: var(--radius);
+            padding: 32px 28px;
+            max-width: 420px;
+            width: 90%;
+            box-shadow: 0 20px 40px oklch(0 0 0 / 0.2);
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transform: scale(1);
+            transition: transform 0.3s ease;
+        }
+        .notice-box:hover {
+            transform: scale(1.02);
+        }
+
+        .notice-box h2 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: var(--accent);
+        }
+        .notice-box p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+        .notice-box .ig-link {
+            display: inline-block;
+            margin: 8px 0 16px;
+            padding: 8px 16px;
+            background: var(--accent);
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background var(--transition), transform 0.2s;
+        }
+        .notice-box .ig-link:hover {
+            background: var(--accent-hover);
+            transform: scale(1.05);
+        }
+        .notice-box .countdown {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 12px 0;
+        }
+        .notice-box .follow-btn {
+            padding: 10px 32px;
+            border: none;
+            border-radius: 30px;
+            background: var(--success);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background var(--transition), transform 0.2s;
+            margin-top: 8px;
+        }
+        .notice-box .follow-btn:hover {
+            background: oklch(0.5 0.15 150);
+            transform: scale(1.05);
+        }
+        .notice-box .follow-btn:active {
+            transform: scale(0.95);
+        }
+        .notice-box .small-note {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 12px;
+        }
+
+        /* ===== HEADER ===== */
         header {
             width: 100%;
             max-width: 1000px;
@@ -77,17 +171,14 @@
             padding-bottom: 12px;
             border-bottom: 2px solid var(--border-color);
         }
-
         header h1 {
             font-size: 1.6rem;
             font-weight: 700;
-            background: linear-gradient(135deg, var(--accent), oklch(0.65 0.15 280));
+            background: linear-gradient(135deg, var(--accent), oklch(0.6 0.2 20));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-
-        /* Theme toggle */
         .theme-toggle {
             display: flex;
             align-items: center;
@@ -100,18 +191,11 @@
             width: 44px;
             height: 22px;
         }
-        .switch input {
-            opacity: 0;
-            width: 0;
-            height: 0;
-        }
+        .switch input { opacity: 0; width: 0; height: 0; }
         .slider {
             position: absolute;
             cursor: pointer;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
+            top: 0; left: 0; right: 0; bottom: 0;
             background: var(--text-secondary);
             transition: var(--transition);
             border-radius: 22px;
@@ -121,20 +205,15 @@
             position: absolute;
             height: 16px;
             width: 16px;
-            left: 3px;
-            bottom: 3px;
+            left: 3px; bottom: 3px;
             background: white;
             transition: var(--transition);
             border-radius: 50%;
         }
-        input:checked + .slider {
-            background: var(--accent);
-        }
-        input:checked + .slider::before {
-            transform: translateX(22px);
-        }
+        input:checked + .slider { background: var(--accent); }
+        input:checked + .slider::before { transform: translateX(22px); }
 
-        /* NAVIGASI TOPIK */
+        /* ===== NAVIGASI TOPIK ===== */
         .topic-nav {
             display: flex;
             flex-wrap: wrap;
@@ -157,9 +236,8 @@
         .topic-nav button:hover {
             background: var(--accent);
             color: white;
-            transform: translateY(-3px) scale(1.02);
+            transform: translateY(-3px);
             border-color: var(--accent);
-            box-shadow: 0 4px 12px oklch(0 0 0 / 0.1);
         }
         .topic-nav button.active {
             background: var(--accent);
@@ -167,7 +245,7 @@
             border-color: var(--accent);
         }
 
-        /* MODE PILIHAN */
+        /* ===== MODE PILIHAN ===== */
         .mode-select {
             display: flex;
             gap: 16px;
@@ -190,8 +268,7 @@
         .mode-select button:hover {
             background: var(--accent);
             color: white;
-            transform: scale(1.05) translateY(-2px);
-            box-shadow: 0 4px 12px oklch(0 0 0 / 0.1);
+            transform: scale(1.05);
         }
         .mode-select button.active-mode {
             background: var(--accent);
@@ -199,7 +276,7 @@
             border-color: var(--accent);
         }
 
-        /* KONTEN UTAMA */
+        /* ===== KONTEN ===== */
         #content {
             width: 100%;
             max-width: 800px;
@@ -209,7 +286,7 @@
             align-items: center;
         }
 
-        /* ===== FLASHCARD ===== */
+        /* Flashcard */
         .flashcard-box {
             background: var(--bg-card);
             border-radius: var(--radius);
@@ -217,13 +294,10 @@
             box-shadow: var(--shadow);
             width: 100%;
             max-width: 600px;
-            transition: transform var(--transition), box-shadow var(--transition);
+            transition: transform var(--transition);
             border: 1px solid var(--border-color);
         }
-        .flashcard-box:hover {
-            transform: translateY(-6px) scale(1.01);
-            box-shadow: 0 10px 30px oklch(0 0 0 / 0.12);
-        }
+        .flashcard-box:hover { transform: translateY(-4px); }
         .flashcard-box .question {
             font-size: 1.2rem;
             font-weight: 600;
@@ -239,9 +313,7 @@
             border-left: 4px solid var(--accent);
             display: none;
         }
-        .flashcard-box .answer.show {
-            display: block;
-        }
+        .flashcard-box .answer.show { display: block; }
         .flashcard-controls {
             display: flex;
             gap: 12px;
@@ -263,7 +335,7 @@
         .flashcard-controls button:hover {
             background: var(--accent);
             color: white;
-            transform: scale(1.05);
+            transform: scale(1.02);
         }
         .flashcard-controls button:disabled {
             opacity: 0.5;
@@ -277,7 +349,7 @@
             color: var(--text-secondary);
         }
 
-        /* ===== QUIZ ===== */
+        /* Quiz */
         .quiz-box {
             background: var(--bg-card);
             border-radius: var(--radius);
@@ -286,10 +358,6 @@
             width: 100%;
             max-width: 600px;
             border: 1px solid var(--border-color);
-            transition: transform var(--transition);
-        }
-        .quiz-box:hover {
-            transform: translateY(-4px);
         }
         .quiz-box .question {
             font-size: 1.2rem;
@@ -302,9 +370,7 @@
             color: var(--accent);
             margin-bottom: 12px;
         }
-        .quiz-box .timer.warning {
-            color: oklch(0.6 0.2 20);
-        }
+        .quiz-box .timer.warning { color: var(--danger); }
         .quiz-box input[type="text"] {
             width: 100%;
             padding: 12px 16px;
@@ -320,7 +386,6 @@
         .quiz-box input:focus {
             outline: none;
             border-color: var(--accent);
-            box-shadow: 0 0 0 3px oklch(0.6 0.12 240 / 0.2);
         }
         .quiz-box .quiz-actions {
             display: flex;
@@ -341,8 +406,7 @@
         }
         .quiz-box .quiz-actions button:hover {
             background: var(--accent-hover);
-            transform: scale(1.02) translateY(-2px);
-            box-shadow: 0 4px 12px oklch(0 0 0 / 0.15);
+            transform: scale(1.02);
         }
         .quiz-box .quiz-actions button:disabled {
             opacity: 0.6;
@@ -353,19 +417,15 @@
             margin-top: 12px;
             font-weight: 600;
         }
-        .quiz-box .result.correct {
-            color: oklch(0.6 0.15 150);
-        }
-        .quiz-box .result.wrong {
-            color: oklch(0.6 0.2 20);
-        }
+        .quiz-box .result.correct { color: var(--success); }
+        .quiz-box .result.wrong { color: var(--danger); }
         .quiz-box .score {
             margin-top: 12px;
             font-size: 1.1rem;
             font-weight: 600;
         }
 
-        /* highlight */
+        /* Highlight */
         .highlight {
             background: var(--highlight);
             padding: 0 4px;
@@ -376,60 +436,33 @@
             background: var(--highlight-dark);
         }
 
-        /* ===== FOOTER ===== */
-        footer {
-            width: 100%;
-            max-width: 800px;
-            margin-top: 40px;
-            padding: 20px 16px;
-            background: var(--footer-bg);
-            border-radius: var(--radius);
-            border: 1px solid var(--border-color);
-            text-align: center;
-            transition: background var(--transition), border-color var(--transition);
-        }
-        footer p {
-            margin-bottom: 10px;
-            font-weight: 500;
-        }
-        footer .follow-btn {
-            display: inline-block;
-            padding: 10px 28px;
-            background: var(--accent);
-            color: white;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all var(--transition);
-            border: 2px solid transparent;
-        }
-        footer .follow-btn:hover {
-            background: var(--accent-hover);
-            transform: scale(1.05);
-            border-color: white;
-            box-shadow: 0 4px 12px oklch(0 0 0 / 0.15);
-        }
-        footer .follow-btn i {
-            margin-right: 6px;
-        }
-
         /* Responsif */
         @media (max-width: 640px) {
-            header h1 {
-                font-size: 1.2rem;
-            }
-            .topic-nav button {
-                font-size: 0.8rem;
-                padding: 6px 14px;
-            }
-            .flashcard-box, .quiz-box {
-                padding: 20px 16px;
-            }
+            header h1 { font-size: 1.2rem; }
+            .topic-nav button { font-size: 0.8rem; padding: 6px 14px; }
+            .flashcard-box, .quiz-box { padding: 20px 16px; }
         }
     </style>
 </head>
 <body>
 
+    <!-- ===== OVERLAY NOTICE ===== -->
+    <div id="noticeOverlay">
+        <div class="notice-box">
+            <h2>📢 Mutualan Yuk!</h2>
+            <p>Dukung developer dengan follow Instagram.<br />
+            Estimasi follback <strong>&lt; 18 jam</strong> – pasti difollback kok! 😊</p>
+            <a class="ig-link" href="https://www.instagram.com/mfznndii_0605?utm_source=qr" target="_blank">
+                📷 @mfznndii_0605
+            </a>
+            <div class="countdown" id="countdownDisplay">10</div>
+            <p style="font-size:0.9rem;">Materi akan terbuka otomatis dalam <strong>10 detik</strong></p>
+            <button class="follow-btn" id="followBtn">✅ Saya sudah follow</button>
+            <p class="small-note">*Klik tombol di atas untuk segera membuka materi</p>
+        </div>
+    </div>
+
+    <!-- ===== HEADER ===== -->
     <header>
         <h1>📘 Cheat Sheet MTK 9</h1>
         <div class="theme-toggle">
@@ -442,27 +475,50 @@
         </div>
     </header>
 
-    <!-- Navigasi topik -->
+    <!-- ===== NAVIGASI TOPIK ===== -->
     <nav class="topic-nav" id="topicNav"></nav>
 
-    <!-- Konten dinamis -->
-    <div id="content">
-        <!-- Akan diisi oleh JS -->
-    </div>
-
-    <!-- Footer: Notice mutual & support -->
-    <footer>
-        <p>📢 Dukung developer dengan follow Instagram untuk membuka fitur quiz!</p>
-        <a href="https://www.instagram.com/mfznndii_0605?utm_source=qr" target="_blank" class="follow-btn">
-            📱 Follow @mfznndii_0605
-        </a>
-        <p style="margin-top:8px; font-size:0.9rem; opacity:0.8;">
-            Estimasi follback <strong>&lt; 18 jam</strong> — pasti difollow kok, tenang! 😉
-        </p>
-    </footer>
+    <!-- ===== KONTEN UTAMA ===== -->
+    <div id="content"></div>
 
     <script>
-        // ===== DATA MATERI PER TOPIK =====
+        // ===== NOTICE OVERLAY =====
+        (function() {
+            const overlay = document.getElementById('noticeOverlay');
+            const countdownEl = document.getElementById('countdownDisplay');
+            const followBtn = document.getElementById('followBtn');
+            let countdown = 10;
+            let timer = null;
+
+            function closeOverlay() {
+                if (timer) { clearInterval(timer); timer = null; }
+                overlay.classList.add('hidden');
+            }
+
+            function startCountdown() {
+                timer = setInterval(() => {
+                    countdown--;
+                    countdownEl.textContent = countdown;
+                    if (countdown <= 0) {
+                        clearInterval(timer);
+                        timer = null;
+                        closeOverlay();
+                    }
+                }, 1000);
+            }
+
+            // Tombol follow langsung tutup overlay
+            followBtn.addEventListener('click', () => {
+                closeOverlay();
+            });
+
+            // Mulai countdown
+            startCountdown();
+
+            // Jika user klik di luar modal (tapi tidak akan karena overlay backdrop) – abaikan
+        })();
+
+        // ===== DATA MATERI =====
         const topics = {
             'pangkat': {
                 name: 'Pangkat Dua & Tiga',
@@ -553,7 +609,7 @@
 
         // ===== STATE =====
         let currentTopic = null;
-        let currentMode = null; // 'flashcard' or 'quiz'
+        let currentMode = null;
         let flashcardIndex = 0;
         let quizIndex = 0;
         let quizScore = 0;
@@ -561,7 +617,7 @@
         let quizTimeLeft = 0;
         let quizAnswered = false;
 
-        // ===== DOM REF =====
+        // ===== DOM =====
         const topicNav = document.getElementById('topicNav');
         const content = document.getElementById('content');
         const themeSwitch = document.getElementById('themeSwitch');
@@ -582,7 +638,7 @@
             }
         });
 
-        // ===== NAVIGASI TOPIK =====
+        // ===== NAV =====
         function buildTopicNav() {
             topicNav.innerHTML = '';
             Object.keys(topics).forEach(key => {
@@ -610,7 +666,7 @@
             renderModeSelect();
         }
 
-        // ===== RENDER MODE SELECT =====
+        // ===== MODE SELECT =====
         function renderModeSelect() {
             const topic = topics[currentTopic];
             if (!topic) return;
@@ -701,7 +757,7 @@
                     <div class="quiz-box" style="text-align:center;">
                         <h2>🎉 Quiz Selesai!</h2>
                         <p class="score">Skor kamu: <strong>${quizScore}</strong> dari <strong>${data.length}</strong></p>
-                        <button id="restartQuizBtn" style="margin-top:16px; padding:10px 24px; border:none; border-radius:20px; background:var(--accent); color:white; font-weight:600; cursor:pointer; transition:all 0.3s;">Ulang Quiz</button>
+                        <button id="restartQuizBtn" style="margin-top:16px; padding:10px 24px; border:none; border-radius:20px; background:var(--accent); color:white; font-weight:600; cursor:pointer;">Ulang Quiz</button>
                     </div>
                 `;
                 document.getElementById('restartQuizBtn').addEventListener('click', startQuiz);
@@ -746,8 +802,7 @@
                         quizAnswered = true;
                         resultDiv.textContent = '⏰ Waktu habis!';
                         resultDiv.className = 'result wrong';
-                        const correct = item.a;
-                        resultDiv.textContent += ` Jawaban: ${correct}`;
+                        resultDiv.textContent += ` Jawaban: ${item.a}`;
                         setTimeout(() => {
                             quizIndex++;
                             renderQuiz();
