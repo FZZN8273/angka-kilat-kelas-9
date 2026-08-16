@@ -3,40 +3,47 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cheat Sheet MTK Kelas 9 – Flashcard & Quiz</title>
-    <!-- Google Font: Poppins -->
+    <title>Cheat Sheet MTK 9 – Flashcard & Quiz</title>
+    <!-- Google Font: Poppins (elegan dan nyaman dibaca) -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
     <style>
-        /* ===== ROOT & WARNA OKLCH ===== */
+        /* ===== ROOT & WARNA OKLCH (tanpa neon) =====
+           Dipilih warna dengan kroma rendah & hue yang menenangkan:
+           - background: biru sangat muda (oklch 0.97 0.01 250)
+           - card: putih lembut (oklch 1 0 0)
+           - accent: biru sedang (oklch 0.6 0.12 240)
+           - highlight: kuning pastel (oklch 0.92 0.08 100)
+           - dark mode: latar gelap kebiruan (oklch 0.2 0.02 260)
+        */
         :root {
-            --bg-body: oklch(0.97 0.02 280);
+            --bg-body: oklch(0.97 0.01 250);
             --bg-card: oklch(1 0 0);
-            --bg-card-dark: oklch(0.22 0.03 270);
             --text-primary: oklch(0.15 0.02 280);
             --text-secondary: oklch(0.35 0.03 280);
-            --text-dark: oklch(0.92 0.02 300);
-            --accent: oklch(0.65 0.18 240);
-            --accent-hover: oklch(0.55 0.2 240);
-            --highlight: oklch(0.92 0.2 100);
-            --highlight-dark: oklch(0.75 0.15 90);
-            --shadow: 0 8px 20px oklch(0 0 0 / 0.08);
+            --accent: oklch(0.6 0.12 240);
+            --accent-hover: oklch(0.55 0.15 240);
+            --highlight: oklch(0.92 0.08 100);
+            --highlight-dark: oklch(0.75 0.1 90);
+            --shadow: 0 6px 18px oklch(0 0 0 / 0.07);
+            --border-color: oklch(0.8 0.02 280);
             --radius: 16px;
             --transition: 0.3s ease;
-            --border-color: oklch(0.8 0.02 280);
+            --footer-bg: oklch(0.9 0.02 280);
         }
 
-        /* Dark mode */
+        /* Dark mode – semua warna menyesuaikan */
         [data-theme="dark"] {
-            --bg-body: oklch(0.18 0.03 280);
-            --bg-card: oklch(0.25 0.04 270);
+            --bg-body: oklch(0.2 0.02 260);
+            --bg-card: oklch(0.27 0.03 260);
             --text-primary: oklch(0.92 0.02 300);
             --text-secondary: oklch(0.75 0.03 300);
-            --accent: oklch(0.7 0.2 240);
-            --accent-hover: oklch(0.6 0.25 240);
-            --highlight: oklch(0.75 0.15 90);
-            --highlight-dark: oklch(0.65 0.2 90);
-            --shadow: 0 8px 20px oklch(0 0 0 / 0.5);
+            --accent: oklch(0.65 0.15 240);
+            --accent-hover: oklch(0.55 0.2 240);
+            --highlight: oklch(0.75 0.1 90);
+            --highlight-dark: oklch(0.65 0.15 90);
+            --shadow: 0 6px 18px oklch(0 0 0 / 0.5);
             --border-color: oklch(0.4 0.03 270);
+            --footer-bg: oklch(0.22 0.02 260);
         }
 
         * {
@@ -74,7 +81,7 @@
         header h1 {
             font-size: 1.6rem;
             font-weight: 700;
-            background: linear-gradient(135deg, var(--accent), oklch(0.7 0.2 300));
+            background: linear-gradient(135deg, var(--accent), oklch(0.65 0.15 280));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -150,8 +157,9 @@
         .topic-nav button:hover {
             background: var(--accent);
             color: white;
-            transform: translateY(-2px);
+            transform: translateY(-3px) scale(1.02);
             border-color: var(--accent);
+            box-shadow: 0 4px 12px oklch(0 0 0 / 0.1);
         }
         .topic-nav button.active {
             background: var(--accent);
@@ -159,7 +167,7 @@
             border-color: var(--accent);
         }
 
-        /* MODE PILIHAN (Flashcard / Quiz) */
+        /* MODE PILIHAN */
         .mode-select {
             display: flex;
             gap: 16px;
@@ -182,7 +190,8 @@
         .mode-select button:hover {
             background: var(--accent);
             color: white;
-            transform: scale(1.05);
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 4px 12px oklch(0 0 0 / 0.1);
         }
         .mode-select button.active-mode {
             background: var(--accent);
@@ -208,11 +217,12 @@
             box-shadow: var(--shadow);
             width: 100%;
             max-width: 600px;
-            transition: transform var(--transition);
+            transition: transform var(--transition), box-shadow var(--transition);
             border: 1px solid var(--border-color);
         }
         .flashcard-box:hover {
-            transform: translateY(-4px);
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 10px 30px oklch(0 0 0 / 0.12);
         }
         .flashcard-box .question {
             font-size: 1.2rem;
@@ -253,7 +263,7 @@
         .flashcard-controls button:hover {
             background: var(--accent);
             color: white;
-            transform: scale(1.02);
+            transform: scale(1.05);
         }
         .flashcard-controls button:disabled {
             opacity: 0.5;
@@ -276,6 +286,10 @@
             width: 100%;
             max-width: 600px;
             border: 1px solid var(--border-color);
+            transition: transform var(--transition);
+        }
+        .quiz-box:hover {
+            transform: translateY(-4px);
         }
         .quiz-box .question {
             font-size: 1.2rem;
@@ -306,6 +320,7 @@
         .quiz-box input:focus {
             outline: none;
             border-color: var(--accent);
+            box-shadow: 0 0 0 3px oklch(0.6 0.12 240 / 0.2);
         }
         .quiz-box .quiz-actions {
             display: flex;
@@ -326,7 +341,8 @@
         }
         .quiz-box .quiz-actions button:hover {
             background: var(--accent-hover);
-            transform: scale(1.02);
+            transform: scale(1.02) translateY(-2px);
+            box-shadow: 0 4px 12px oklch(0 0 0 / 0.15);
         }
         .quiz-box .quiz-actions button:disabled {
             opacity: 0.6;
@@ -338,7 +354,7 @@
             font-weight: 600;
         }
         .quiz-box .result.correct {
-            color: oklch(0.6 0.2 150);
+            color: oklch(0.6 0.15 150);
         }
         .quiz-box .result.wrong {
             color: oklch(0.6 0.2 20);
@@ -360,7 +376,44 @@
             background: var(--highlight-dark);
         }
 
-        /* responsif */
+        /* ===== FOOTER ===== */
+        footer {
+            width: 100%;
+            max-width: 800px;
+            margin-top: 40px;
+            padding: 20px 16px;
+            background: var(--footer-bg);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: background var(--transition), border-color var(--transition);
+        }
+        footer p {
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        footer .follow-btn {
+            display: inline-block;
+            padding: 10px 28px;
+            background: var(--accent);
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all var(--transition);
+            border: 2px solid transparent;
+        }
+        footer .follow-btn:hover {
+            background: var(--accent-hover);
+            transform: scale(1.05);
+            border-color: white;
+            box-shadow: 0 4px 12px oklch(0 0 0 / 0.15);
+        }
+        footer .follow-btn i {
+            margin-right: 6px;
+        }
+
+        /* Responsif */
         @media (max-width: 640px) {
             header h1 {
                 font-size: 1.2rem;
@@ -396,6 +449,17 @@
     <div id="content">
         <!-- Akan diisi oleh JS -->
     </div>
+
+    <!-- Footer: Notice mutual & support -->
+    <footer>
+        <p>📢 Dukung developer dengan follow Instagram untuk membuka fitur quiz!</p>
+        <a href="https://www.instagram.com/mfznndii_0605?utm_source=qr" target="_blank" class="follow-btn">
+            📱 Follow @mfznndii_0605
+        </a>
+        <p style="margin-top:8px; font-size:0.9rem; opacity:0.8;">
+            Estimasi follback <strong>&lt; 18 jam</strong> — pasti difollow kok, tenang! 😉
+        </p>
+    </footer>
 
     <script>
         // ===== DATA MATERI PER TOPIK =====
@@ -531,7 +595,6 @@
         }
 
         function selectTopic(topicKey) {
-            // Reset state
             clearQuizTimer();
             currentTopic = topicKey;
             currentMode = null;
@@ -540,12 +603,10 @@
             quizScore = 0;
             quizAnswered = false;
 
-            // Aktifkan tombol nav
             document.querySelectorAll('.topic-nav button').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.topic === topicKey);
             });
 
-            // Tampilkan pilihan mode
             renderModeSelect();
         }
 
@@ -600,7 +661,6 @@
             const prevBtn = document.getElementById('prevBtn');
             const nextBtn = document.getElementById('nextBtn');
 
-            // Jawaban disembunyikan awal
             answerDiv.classList.remove('show');
 
             revealBtn.addEventListener('click', () => {
@@ -637,12 +697,11 @@
             const topic = topics[currentTopic];
             const data = topic.data;
             if (quizIndex >= data.length) {
-                // Selesai
                 content.innerHTML = `
                     <div class="quiz-box" style="text-align:center;">
                         <h2>🎉 Quiz Selesai!</h2>
                         <p class="score">Skor kamu: <strong>${quizScore}</strong> dari <strong>${data.length}</strong></p>
-                        <button id="restartQuizBtn" style="margin-top:16px; padding:10px 24px; border:none; border-radius:20px; background:var(--accent); color:white; font-weight:600; cursor:pointer;">Ulang Quiz</button>
+                        <button id="restartQuizBtn" style="margin-top:16px; padding:10px 24px; border:none; border-radius:20px; background:var(--accent); color:white; font-weight:600; cursor:pointer; transition:all 0.3s;">Ulang Quiz</button>
                     </div>
                 `;
                 document.getElementById('restartQuizBtn').addEventListener('click', startQuiz);
@@ -650,7 +709,6 @@
             }
 
             const item = data[quizIndex];
-            // Timer: 15 detik per soal
             quizTimeLeft = 15;
             quizAnswered = false;
 
@@ -674,10 +732,8 @@
             const resultDiv = document.getElementById('quizResult');
             const timerDiv = document.getElementById('quizTimer');
 
-            // Fokus input
             input.focus();
 
-            // Timer countdown
             clearQuizTimer();
             quizTimer = setInterval(() => {
                 quizTimeLeft--;
@@ -687,14 +743,11 @@
                 if (quizTimeLeft <= 0) {
                     clearQuizTimer();
                     if (!quizAnswered) {
-                        // Waktu habis, anggap salah
                         quizAnswered = true;
                         resultDiv.textContent = '⏰ Waktu habis!';
                         resultDiv.className = 'result wrong';
-                        // Tampilkan jawaban benar
                         const correct = item.a;
                         resultDiv.textContent += ` Jawaban: ${correct}`;
-                        // Lanjut otomatis setelah 2 detik
                         setTimeout(() => {
                             quizIndex++;
                             renderQuiz();
@@ -717,7 +770,6 @@
                     resultDiv.textContent = `❌ Salah. Jawaban: ${item.a}`;
                     resultDiv.className = 'result wrong';
                 }
-                // Lanjut setelah 2 detik
                 setTimeout(() => {
                     quizIndex++;
                     renderQuiz();
@@ -750,11 +802,8 @@
 
         // ===== INISIALISASI =====
         buildTopicNav();
-        // Pilih topik pertama secara default
         const firstKey = Object.keys(topics)[0];
         selectTopic(firstKey);
-
-        // Kembali ke home jika user klik logo? Tidak perlu, tetap di topik.
     </script>
 </body>
 </html>
