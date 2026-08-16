@@ -3,58 +3,45 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cheat Sheet MTK 9 – Flashcard & Quiz</title>
-    <!-- Google Font: Poppins + Nunito (playful) -->
+    <title>Cheat Sheet MTK 9 – Merah & Putih</title>
+    <!-- Google Font: Nunito (playful) + Poppins (elegan) -->
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
     <style>
-        /* ===== ROOT WARNA OKLCH =====
-           Biru → untuk elemen utama (header, tombol)
-           Merah → untuk highlight penting
-           Hijau → untuk jawaban benar / aksen positif
-           Semua warna dipilih dengan kroma rendah agar tidak neon.
+        /* ===== ROOT WARNA OKLCH – MERAH & PUTIH =====
+           Warna utama: merah (oklch 0.55 0.25 20) dan putih (oklch 1 0 0).
+           Tidak ada ungu, indigo, atau gradasi ungu-merah muda.
+           Dark mode: latar hitam-kehijauan, tetap dengan aksen merah.
         */
         :root {
-            --bg-body: oklch(0.97 0.02 280);        /* putih kebiruan */
-            --bg-card: oklch(1 0 0);
-            --bg-card-dark: oklch(0.22 0.03 270);
-            --text-primary: oklch(0.15 0.02 280);
-            --text-secondary: oklch(0.35 0.03 280);
-            --text-dark: oklch(0.92 0.02 300);
+            --bg-body: oklch(0.98 0 0);           /* putih bersih */
+            --bg-card: oklch(1 0 0);             /* putih murni */
+            --bg-card-dark: oklch(0.22 0.02 0);   /* abu sangat gelap */
+            --text-primary: oklch(0.1 0 0);       /* hitam pekat */
+            --text-secondary: oklch(0.4 0 0);     /* abu sedang */
+            --text-dark: oklch(0.95 0 0);         /* putih untuk dark mode */
 
-            /* Biru aksen */
-            --blue: oklch(0.55 0.16 250);
-            --blue-hover: oklch(0.45 0.18 250);
-            /* Merah aksen */
-            --red: oklch(0.55 0.2 20);
-            --red-hover: oklch(0.45 0.22 20);
-            /* Hijau aksen */
-            --green: oklch(0.55 0.18 140);
-            --green-hover: oklch(0.45 0.2 140);
+            /* MERAH – aksen utama */
+            --red: oklch(0.55 0.25 20);
+            --red-hover: oklch(0.45 0.28 20);
+            --red-light: oklch(0.85 0.15 20);     /* merah muda untuk stabilo */
 
-            --highlight: oklch(0.92 0.2 100);      /* kuning stabilo */
-            --highlight-dark: oklch(0.75 0.15 90);
             --shadow: 0 8px 20px oklch(0 0 0 / 0.08);
             --radius: 16px;
             --transition: 0.3s ease;
-            --border-color: oklch(0.8 0.02 280);
+            --border-color: oklch(0.8 0.02 0);
         }
 
-        /* Dark mode */
+        /* Dark mode – tetap merah & putih */
         [data-theme="dark"] {
-            --bg-body: oklch(0.18 0.03 280);
-            --bg-card: oklch(0.25 0.04 270);
-            --text-primary: oklch(0.92 0.02 300);
-            --text-secondary: oklch(0.75 0.03 300);
-            --blue: oklch(0.6 0.18 250);
-            --blue-hover: oklch(0.5 0.2 250);
-            --red: oklch(0.6 0.2 20);
-            --red-hover: oklch(0.5 0.22 20);
-            --green: oklch(0.6 0.18 140);
-            --green-hover: oklch(0.5 0.2 140);
-            --highlight: oklch(0.75 0.15 90);
-            --highlight-dark: oklch(0.65 0.2 90);
+            --bg-body: oklch(0.18 0.02 0);        /* hitam pekat */
+            --bg-card: oklch(0.25 0.02 0);
+            --text-primary: oklch(0.92 0 0);
+            --text-secondary: oklch(0.7 0 0);
+            --red: oklch(0.65 0.25 20);           /* merah lebih terang di dark */
+            --red-hover: oklch(0.55 0.28 20);
+            --red-light: oklch(0.75 0.15 20);
             --shadow: 0 8px 20px oklch(0 0 0 / 0.5);
-            --border-color: oklch(0.4 0.03 270);
+            --border-color: oklch(0.4 0.02 0);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -96,7 +83,7 @@
             width: 90%;
             box-shadow: 0 20px 40px oklch(0 0 0 / 0.3);
             text-align: center;
-            border: 2px solid var(--border-color);
+            border: 2px solid var(--red);
             transform: scale(1);
             transition: transform var(--transition);
         }
@@ -106,9 +93,7 @@
         .notice-box h2 {
             font-size: 1.6rem;
             font-weight: 800;
-            background: linear-gradient(135deg, var(--blue), var(--red));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--red);  /* merah tegas */
             margin-bottom: 10px;
         }
         .notice-box p {
@@ -119,7 +104,7 @@
         .notice-box .ig-link {
             display: inline-block;
             padding: 8px 20px;
-            background: var(--blue);
+            background: var(--red);
             color: white;
             border-radius: 30px;
             text-decoration: none;
@@ -128,9 +113,9 @@
             transition: all var(--transition);
         }
         .notice-box .ig-link:hover {
-            background: var(--blue-hover);
+            background: var(--red-hover);
             transform: scale(1.05);
-            box-shadow: 0 4px 12px var(--blue);
+            box-shadow: 0 4px 12px var(--red);
         }
         .notice-box .timer-text {
             font-weight: 600;
@@ -141,7 +126,7 @@
             padding: 12px 28px;
             border: none;
             border-radius: 30px;
-            background: var(--green);
+            background: var(--red);
             color: white;
             font-weight: 700;
             font-size: 1rem;
@@ -150,7 +135,7 @@
             margin-top: 12px;
         }
         .notice-box .btn-follow:hover {
-            background: var(--green-hover);
+            background: var(--red-hover);
             transform: scale(1.05);
         }
         .notice-box .btn-skip {
@@ -166,7 +151,7 @@
             color: var(--text-primary);
         }
 
-        /* ===== HEADER ===== */
+        /* ===== HEADER – MERAH & PUTIH ===== */
         header {
             width: 100%;
             max-width: 1000px;
@@ -176,22 +161,28 @@
             flex-wrap: wrap;
             gap: 12px;
             margin-bottom: 24px;
-            padding-bottom: 12px;
-            border-bottom: 2px solid var(--border-color);
+            padding: 16px 24px;
+            border-radius: var(--radius);
+            background: var(--red);             /* header merah */
+            color: white;
+            box-shadow: var(--shadow);
+            transition: background var(--transition);
+        }
+        [data-theme="dark"] header {
+            background: var(--red);             /* tetap merah */
         }
         header h1 {
             font-size: 1.6rem;
             font-weight: 800;
-            background: linear-gradient(135deg, var(--blue), var(--red), var(--green));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: white;
+            letter-spacing: 1px;
         }
         .theme-toggle {
             display: flex;
             align-items: center;
             gap: 8px;
             font-size: 1.2rem;
+            color: white;
         }
         .switch {
             position: relative;
@@ -205,7 +196,7 @@
         .slider {
             position: absolute; cursor: pointer;
             top: 0; left: 0; right: 0; bottom: 0;
-            background: var(--text-secondary);
+            background: white; /* slider putih */
             transition: var(--transition);
             border-radius: 22px;
         }
@@ -213,13 +204,15 @@
             content: "";
             position: absolute; height: 16px; width: 16px;
             left: 3px; bottom: 3px;
-            background: white; transition: var(--transition); border-radius: 50%;
+            background: var(--red); /* circle merah */
+            transition: var(--transition); border-radius: 50%;
         }
         input:checked + .slider {
-            background: var(--blue);
+            background: white;
         }
         input:checked + .slider::before {
             transform: translateX(22px);
+            background: var(--red);
         }
 
         /* ===== NAVIGASI TOPIK ===== */
@@ -232,10 +225,10 @@
             cursor: pointer; transition: all var(--transition); font-family: inherit; font-size: 0.9rem;
         }
         .topic-nav button:hover {
-            background: var(--blue); color: white; transform: translateY(-3px); border-color: var(--blue);
+            background: var(--red); color: white; transform: translateY(-3px); border-color: var(--red);
         }
         .topic-nav button.active {
-            background: var(--blue); color: white; border-color: var(--blue);
+            background: var(--red); color: white; border-color: var(--red);
         }
 
         /* ===== MODE SELECT ===== */
@@ -248,10 +241,10 @@
             border: 2px solid var(--border-color); transition: all var(--transition); font-family: inherit;
         }
         .mode-select button:hover {
-            background: var(--blue); color: white; transform: scale(1.05);
+            background: var(--red); color: white; transform: scale(1.05);
         }
         .mode-select button.active-mode {
-            background: var(--blue); color: white; border-color: var(--blue);
+            background: var(--red); color: white; border-color: var(--red);
         }
 
         /* ===== KONTEN UTAMA ===== */
@@ -263,17 +256,19 @@
         .flashcard-box {
             background: var(--bg-card); border-radius: var(--radius); padding: 30px 24px;
             box-shadow: var(--shadow); width: 100%; max-width: 600px; transition: transform var(--transition);
-            border: 1px solid var(--border-color);
+            border: 1px solid var(--red); /* border merah */
         }
         .flashcard-box:hover {
             transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 12px 28px oklch(0 0 0 / 0.15);
         }
         .flashcard-box .question {
             font-size: 1.3rem; font-weight: 700; margin-bottom: 16px; line-height: 1.6;
         }
         .flashcard-box .answer {
             font-size: 1.2rem; margin-bottom: 20px; padding: 12px; background: var(--bg-body);
-            border-radius: 8px; border-left: 4px solid var(--green); display: none;
+            border-radius: 8px; border-left: 4px solid var(--red); display: none;
+            color: var(--text-primary);
         }
         .flashcard-box .answer.show { display: block; }
         .flashcard-controls {
@@ -285,7 +280,7 @@
             transition: all var(--transition); font-family: inherit;
         }
         .flashcard-controls button:hover {
-            background: var(--blue); color: white; transform: scale(1.02);
+            background: var(--red); color: white; transform: scale(1.02);
         }
         .flashcard-controls button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
         .flashcard-progress { margin-top: 12px; text-align: center; font-weight: 700; color: var(--text-secondary); }
@@ -293,38 +288,40 @@
         /* Quiz */
         .quiz-box {
             background: var(--bg-card); border-radius: var(--radius); padding: 30px 24px;
-            box-shadow: var(--shadow); width: 100%; max-width: 600px; border: 1px solid var(--border-color);
+            box-shadow: var(--shadow); width: 100%; max-width: 600px; border: 1px solid var(--red);
         }
         .quiz-box .question { font-size: 1.3rem; font-weight: 700; margin-bottom: 12px; }
-        .quiz-box .timer { font-size: 1.5rem; font-weight: 800; color: var(--blue); margin-bottom: 12px; }
-        .quiz-box .timer.warning { color: var(--red); }
+        .quiz-box .timer { font-size: 1.5rem; font-weight: 800; color: var(--red); margin-bottom: 12px; }
+        .quiz-box .timer.warning { color: oklch(0.6 0.25 20); }
         .quiz-box input[type="text"] {
             width: 100%; padding: 12px 16px; border: 2px solid var(--border-color); border-radius: 10px;
             font-size: 1rem; background: var(--bg-body); color: var(--text-primary); font-family: inherit;
             transition: border-color var(--transition); margin-bottom: 12px;
         }
-        .quiz-box input:focus { outline: none; border-color: var(--blue); }
+        .quiz-box input:focus { outline: none; border-color: var(--red); }
         .quiz-box .quiz-actions { display: flex; gap: 12px; flex-wrap: wrap; }
         .quiz-box .quiz-actions button {
             padding: 10px 24px; border: none; border-radius: 20px; font-weight: 700; font-size: 1rem;
-            cursor: pointer; background: var(--blue); color: white; transition: all var(--transition); font-family: inherit;
+            cursor: pointer; background: var(--red); color: white; transition: all var(--transition); font-family: inherit;
         }
-        .quiz-box .quiz-actions button:hover { background: var(--blue-hover); transform: scale(1.02); }
+        .quiz-box .quiz-actions button:hover { background: var(--red-hover); transform: scale(1.02); }
         .quiz-box .quiz-actions button:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
         .quiz-box .result { margin-top: 12px; font-weight: 700; }
-        .quiz-box .result.correct { color: var(--green); }
+        .quiz-box .result.correct { color: oklch(0.55 0.25 140); /* hijau tetap, tapi kecil */ }
         .quiz-box .result.wrong { color: var(--red); }
         .quiz-box .score { margin-top: 12px; font-size: 1.1rem; font-weight: 700; }
 
-        /* highlight */
+        /* highlight – merah muda stabilo */
         .highlight {
-            background: var(--highlight); padding: 0 4px; border-radius: 4px; font-weight: 800;
+            background: var(--red-light);
+            padding: 0 4px; border-radius: 4px; font-weight: 800;
             color: var(--text-primary);
         }
-        [data-theme="dark"] .highlight { background: var(--highlight-dark); }
+        [data-theme="dark"] .highlight { background: var(--red-light); }
 
         /* Responsif */
         @media (max-width: 640px) {
+            header { flex-direction: column; align-items: center; text-align: center; }
             header h1 { font-size: 1.2rem; }
             .topic-nav button { font-size: 0.8rem; padding: 6px 14px; }
             .flashcard-box, .quiz-box { padding: 20px 16px; }
@@ -338,28 +335,27 @@
     <div id="noticeOverlay">
         <div class="notice-box">
             <h2>🤝 Mutual Yuk!</h2>
-            <p>Dukung developer dengan follow Instagram agar quiz & fitur penuh terbuka.</p>
+            <p>Dukung developer dengan follow Instagram agar semua fitur terbuka.</p>
             <a class="ig-link" href="https://www.instagram.com/mfznndii_0605?utm_source=qr" target="_blank">📷 @mfznndii_0605</a>
             <p>Estimasi follback di bawah 18 jam, pasti di-follback kok! 😉</p>
-            <div class="timer-text" id="countdownText">Materi terbuka otomatis dalam <span id="timerCount">10</span> detik</div>
+            <div class="timer-text">Materi terbuka otomatis dalam <span id="timerCount">10</span> detik</div>
             <button class="btn-follow" id="followBtn">✅ Sudah Follow</button>
             <button class="btn-skip" id="skipBtn">Lewati & Buka Materi</button>
         </div>
     </div>
 
-    <!-- ===== HEADER ===== -->
-   <header> 
-  <h1 style="color: orange;">📘 cheat sheet mtk 9</h1>
-  <div class="theme-toggle"> 
-    <span>☀</span> 
-    <label class="switch"> 
-      <input type="checkbox" id="themeswitch" /> 
-      <span class="slider"></span> 
-    </label> 
-    <span>🌙</span> 
-  </div> 
-</header>
-
+    <!-- ===== HEADER MERAH PUTIH ===== -->
+    <header>
+        <h1>📘 Cheat Sheet MTK 9</h1>
+        <div class="theme-toggle">
+            <span>☀️</span>
+            <label class="switch">
+                <input type="checkbox" id="themeSwitch" />
+                <span class="slider"></span>
+            </label>
+            <span>🌙</span>
+        </div>
+    </header>
 
     <!-- ===== NAVIGASI TOPIK ===== -->
     <nav class="topic-nav" id="topicNav"></nav>
@@ -370,11 +366,12 @@
     </div>
 
     <script>
-        // ===== DATA MATERI PER TOPIK (FULL) =====
+        // ===== DATA MATERI PER TOPIK (FULL SESUAI PERMINTAAN) =====
         const topics = {
             'pangkat': {
                 name: 'Pangkat Dua & Tiga',
                 data: [
+                    // Kuadrat 1-10 (sesuai permintaan "kuadrat 2 1 sampai 10")
                     { q: '1² = ?', a: '1' },
                     { q: '2² = ?', a: '4' },
                     { q: '3² = ?', a: '9' },
@@ -385,16 +382,7 @@
                     { q: '8² = ?', a: '64' },
                     { q: '9² = ?', a: '81' },
                     { q: '10² = ?', a: '100' },
-                    { q: '11² = ?', a: '121' },
-                    { q: '12² = ?', a: '144' },
-                    { q: '13² = ?', a: '169' },
-                    { q: '14² = ?', a: '196' },
-                    { q: '15² = ?', a: '225' },
-                    { q: '16² = ?', a: '256' },
-                    { q: '17² = ?', a: '289' },
-                    { q: '18² = ?', a: '324' },
-                    { q: '19² = ?', a: '361' },
-                    { q: '20² = ?', a: '400' },
+                    // Kubik 1-10 (sesuai permintaan "kuadrat 3 1 sampai 10")
                     { q: '1³ = ?', a: '1' },
                     { q: '2³ = ?', a: '8' },
                     { q: '3³ = ?', a: '27' },
@@ -404,17 +392,7 @@
                     { q: '7³ = ?', a: '343' },
                     { q: '8³ = ?', a: '512' },
                     { q: '9³ = ?', a: '729' },
-                    { q: '10³ = ?', a: '1000' },
-                    { q: '11³ = ?', a: '1331' },
-                    { q: '12³ = ?', a: '1728' },
-                    { q: '13³ = ?', a: '2197' },
-                    { q: '14³ = ?', a: '2744' },
-                    { q: '15³ = ?', a: '3375' },
-                    { q: '16³ = ?', a: '4096' },
-                    { q: '17³ = ?', a: '4913' },
-                    { q: '18³ = ?', a: '5832' },
-                    { q: '19³ = ?', a: '6859' },
-                    { q: '20³ = ?', a: '8000' }
+                    { q: '10³ = ?', a: '1000' }
                 ]
             },
             'pecahan': {
@@ -429,10 +407,12 @@
                     { q: 'Desimal dari <span class="highlight">1/8</span> ?', a: '0.125' },
                     { q: 'Desimal dari <span class="highlight">1/9</span> ?', a: '0.111' },
                     { q: 'Desimal dari <span class="highlight">1/10</span> ?', a: '0.1' },
+                    // Bonus pecahan
                     { q: 'Desimal dari <span class="highlight">3/4</span> ?', a: '0.75' },
                     { q: 'Desimal dari <span class="highlight">3/8</span> ?', a: '0.375' },
                     { q: 'Desimal dari <span class="highlight">5/8</span> ?', a: '0.625' },
                     { q: 'Desimal dari <span class="highlight">7/8</span> ?', a: '0.875' },
+                    // Persen
                     { q: 'Persen dari <span class="highlight">1/2</span> ?', a: '50%' },
                     { q: 'Persen dari <span class="highlight">1/3</span> ?', a: '33.33%' },
                     { q: 'Persen dari <span class="highlight">1/4</span> ?', a: '25%' },
@@ -490,9 +470,9 @@
                 data: [
                     { q: 'Jika r kelipatan 7, gunakan π = ?', a: '22/7' },
                     { q: 'Jika r bukan kelipatan 7, gunakan π = ?', a: '3.14' },
-                    { q: 'Jika D > 0, akar bersifat ?', a: 'real dan berbeda' },
-                    { q: 'Jika D = 0, akar bersifat ?', a: 'real dan kembar' },
-                    { q: 'Jika D < 0, akar bersifat ?', a: 'imajiner' }
+                    { q: 'Jika <span class="highlight">D > 0</span>, akar bersifat ?', a: 'real dan berbeda' },
+                    { q: 'Jika <span class="highlight">D = 0</span>, akar bersifat ?', a: 'real dan kembar' },
+                    { q: 'Jika <span class="highlight">D < 0</span>, akar bersifat ?', a: 'imajiner' }
                 ]
             },
             'spldv': {
@@ -567,7 +547,6 @@
         }
 
         followBtn.addEventListener('click', () => {
-            // Bisa buka link IG atau langsung close
             window.open('https://www.instagram.com/mfznndii_0605?utm_source=qr', '_blank');
             closeNotice();
         });
@@ -612,7 +591,7 @@
 
             content.innerHTML = `
                 <div style="text-align:center; margin-bottom:16px;">
-                    <h2 style="font-weight:800; color:var(--blue);">${topic.name}</h2>
+                    <h2 style="font-weight:800; color:var(--red);">${topic.name}</h2>
                     <p style="color:var(--text-secondary);">Pilih mode belajar:</p>
                 </div>
                 <div class="mode-select">
@@ -694,9 +673,9 @@
             if (quizIndex >= data.length) {
                 content.innerHTML = `
                     <div class="quiz-box" style="text-align:center;">
-                        <h2 style="color:var(--green);">🎉 Quiz Selesai!</h2>
+                        <h2 style="color:var(--red);">🎉 Quiz Selesai!</h2>
                         <p class="score">Skor kamu: <strong>${quizScore}</strong> dari <strong>${data.length}</strong></p>
-                        <button id="restartQuizBtn" style="margin-top:16px; padding:10px 24px; border:none; border-radius:20px; background:var(--blue); color:white; font-weight:700; cursor:pointer;">Ulang Quiz</button>
+                        <button id="restartQuizBtn" style="margin-top:16px; padding:10px 24px; border:none; border-radius:20px; background:var(--red); color:white; font-weight:700; cursor:pointer;">Ulang Quiz</button>
                     </div>
                 `;
                 document.getElementById('restartQuizBtn').addEventListener('click', startQuiz);
